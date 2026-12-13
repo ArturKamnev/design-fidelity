@@ -1,47 +1,38 @@
-# Visual assets: renders, photos, scenes
+# Visual assets: photos, renders, scenes
 
-Product renders, realistic 3D objects, material-rich close-ups, photographic scenes and layered parallax backgrounds are images. An improvised CSS/SVG/canvas/3D model of them is a downgrade that the comparison will expose. Code-native graphics are a different thing and fully legitimate when they are the design idea: shaders, procedural noise and light, ASCII, icons, abstract geometry, charts and interactive visualisations.
+Product renders, realistic 3D objects, material close-ups, photographic scenes and layered parallax backgrounds are **images**. An improvised CSS, SVG, canvas or 3D stand-in is a downgrade that the comparison will expose. Code-native graphics are a different thing, and fully legitimate when they *are* the idea: shaders, procedural light, ASCII, icons, abstract geometry, charts.
 
-## 1. The asset gate
+## Who makes the images
 
-Run it before choosing a direction, and only when the design needs real imagery. If it doesn't, or the user already said what they can do, skip the questions.
+Decide this only when the design needs real imagery, and before you commit to a direction:
 
 | Situation | Do |
 |---|---|
-| The user supplied images | use them; check each against the layout (§4) |
-| You have an image-generation tool | generate the assets yourself, from a spec written as in §3, then check them (§4) |
-| No tool; the user's access is unknown | ask once: "Can you generate images (e.g. with an image model)? If not, I'll design around photography/typography instead." In an unattended run, treat it as "no" and say so in the report |
-| The user can generate | compose first (§2), then write the specs (§3); build with sized slots (final path, `aspect-ratio`, a tone close to the image's average colour) so the page is finished the moment the files land |
-| Nobody can generate | change the direction, not the quality: licensed photography (check the licence, credit if required, note it in the report), or a concept carried by typography, layout, colour, real data, procedural graphics or interaction. Re-run the identity test from [art-direction](art-direction.md) on the new direction |
+| The user supplied images | Use them and check each against the layout. |
+| You have an image-generation tool, and using it is allowed | Generate from a spec (below), then check the result. |
+| Nobody knows whether the user can generate images | Ask once. In an unattended run, treat the answer as "no" and say so. |
+| The user can generate | Compose the page first, then hand over the specs. Build sized slots: final path, `aspect-ratio`, and a tone close to the image's average. |
+| Nobody can | Change the direction, not the quality bar: licensed photography (check the licence), or a concept carried by type, layout, colour, real data, procedural graphics or interaction. |
 
-Never ship a slot as if it were the design: a page that depends on missing images is either finished with them, or redesigned without them.
+A page that depends on missing images is either finished with them or redesigned without them. Never ship an empty slot as if it were the design.
 
-## 2. Decide composition and motion first
-
-Before writing any prompt, decide for each image: where it sits, how big (as % of the viewport), what overlaps it, which way the page light falls, whether it moves (parallax layer, hover tilt, scroll) and what must stay visible on mobile. The image is made for the layout, not the other way round.
-
-## 3. The spec — one block per image (`ASSETS.md` when there are several)
+## Spec, one block per image (`ASSETS.md` when there are several)
 
 ```markdown
 ### hero-product — `img/hero/product.webp`
 Purpose: main hero object, right column, ~46% of width at 1440
-Size: 2400×2400 px · 1:1 · WebP with alpha
-Background: transparent (real alpha, no ground shadow baked in)
-Camera: three-quarter from above, 35°, 85 mm equivalent
-Light: key top-left, warm 4500 K; soft rim from the right — same as the page light
-Parallax: layer 2 of 3 (speed 0.6); +12% bleed on every side
-Mobile: separate crop `img/hero/product-m.webp`, 4:5, object centred at 50% / 45%
-Prompt (EN): <subject, material, details, angle, light, style, background, and what must NOT appear: text, logos, extra objects>
+Size: 2400×2400 · 1:1 · WebP with alpha, no baked ground shadow
+Camera: three-quarter from above, 35°, 85 mm · Light: key top-left 4500 K, soft rim right (= page light)
+Parallax: layer 2 of 3, +12% bleed · Mobile: separate 4:5 crop, object at 50% / 45%
+Prompt (EN): subject, material, details, angle, light, style, background; must NOT contain text, logos, extra objects
 ```
 
-**Parallax sets**: background, mid-ground, object, foreground/particles as separate images with alpha, one camera and horizon, one light, one colour grade, each with 10–15% extra margin for movement. Put the layer diagram and speeds at the top of `ASSETS.md`.
+Decide composition and motion before writing prompts: the image is made for the layout. A parallax set shares one camera, horizon, light and grade, with 10–15% extra margin per layer.
 
-## 4. When the images arrive
+## When the images arrive
 
-Open every file and check it against the spec: angle, light direction, alpha edges, grade, where the object actually sits in the frame. Reject and re-prompt anything that contradicts the page light or crops the object.
-
-Then adapt the page to the real image — not the reverse:
-- **Anchor overlays to image coordinates.** Hotspots, glows on a lit window, sparks from a chimney: store their positions as fractions of the image (e.g. window at 55.6% / 38.7%) and convert to page pixels with the same `object-fit` math the browser uses, recomputed on resize:
+Open every file and check the angle, light direction, alpha edges, grade and framing. Then fit the page to the image, not the other way round:
+- **Anchor overlays to image coordinates.** Hotspots and glows on a lit window are stored as fractions of the image and converted with the same `object-fit` maths the browser uses, recomputed on resize:
 
 ```js
 // cover-fit: where does point (fx, fy) of an iw×ih image land in a bw×bh box?
@@ -50,6 +41,6 @@ const coverPt = (bw, bh, iw, ih, fx, fy, ox = .5, oy = .5) => {
   return { x: (bw - rw) * ox + fx * rw, y: (bh - rh) * oy + fy * rh };
 };
 ```
-- On frames taller or wider than the image's ratio, `cover` can blow the object up; switch to width-fit plus a masked fade, and keep the anchors working from the real image box.
-- Hide fallback/placeholder layers once the image has loaded so they don't bleed through.
-- Finish the surroundings: contact shadow under the object, the object's light spilling onto nearby surfaces, the transition from the image into the page background, one colour grade for all images on the page.
+- Where `cover` blows the object up on extreme ratios, switch to width-fit plus a masked fade.
+- Hide placeholder layers once the image has loaded.
+- Finish the surroundings: a contact shadow, light spilling onto nearby surfaces, the transition into the page background, and one colour grade for every image on the page.

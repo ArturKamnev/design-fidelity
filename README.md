@@ -19,23 +19,23 @@ Give an agent a beautiful reference and you usually get back something *recognis
 | describe the reference instead of measuring it | proportions, line breaks, type scale, the real colour stops |
 | swap a technique for a simpler one ("a box-shadow will do") | layered glows, lit glass, rim light, grain, contact shadows |
 | collect "style" references and improvise every component | the details that made the reference worth copying |
-| ship the first concept that works | anything that is not the category default |
+| let parts with no reference drift into the category template | anything that is not the category default |
 | recolour when asked to adapt | the reference's idea, and the client's identity |
 | draw a product render with CSS/SVG when no image is available | believability |
 | stop at "looks close" | everything a side-by-side comparison would have caught |
 
-`design-fidelity` turns those into a short loop the agent follows on its own: **frame → analyse → brief → build the hardest detail first → assemble → compare → fix**.
+`design-fidelity` turns those into a short loop the agent scales to the task: **look and measure → build the hardest detail first → assemble → compare and fix → quality pass**. It gives the agent tools and habits, not paperwork: no mandatory brief, notes file or report tables, and design judgement stays with the agent.
 
 ## What it does
 
-- **Reference analysis that measures.** Proportions on a grid, type matched by class and metrics, colour roles, and a *layer decomposition* of every signature detail — with cross-edge colour profiles, not guesses.
-- **Reproduction without silent simplification.** The hardest detail is built in isolation and compared zoomed-in before it spreads. Recipes for gradient outlines with inner glow, glass, layered shadows, lit surfaces, arcs, grain, photo grading, hotspots.
-- **Adaptation that keeps the idea.** An *invariants vs variables* table preserves the reference's relationships (scale, contrast steps, layer count, the job of each accent) while content and brand become the client's.
-- **Design-system continuation.** Inventory first, reuse before inventing, no raw values outside tokens, states in the system's own language.
-- **Combining references by role.** One page-language reference, section references, and a named reference for every key component and effect.
-- **Original art direction.** A product-to-visual link, three genuinely different directions with named risks, an identity test, and a table of generic-AI tells with what to do instead.
-- **An asset gate.** Before designing, the agent checks who can produce real imagery — itself, the user, or nobody — and adapts the direction instead of faking renders.
-- **Visual QA.** Fresh captures, whole-frame and region comparisons, heat-map diffs, a written discrepancy table, functional checks (console, keyboard, contrast, overflow, reduced motion), up to three fix rounds, and an honest `UNTESTED` when a check could not run.
+- **Stance per part, not per page.** Any section or component can be reproduced, adapted or invented, mixed freely on one page.
+- **Reference reading that measures.** Pull the design out of a mockup or presentation frame, find the 2–4 signature details, decompose each into layers, and name the *trap*: the cheaper technique that would lose it. Measured values and estimates are kept apart.
+- **Reproduction without silent simplification.** The hardest detail is built alone and compared zoomed-in before it spreads. Recipes for gradient outlines with inner glow, glass, layered shadows, lit surfaces, arcs, grain, photo grading, hotspots.
+- **Adaptation that keeps the idea.** Keep the reference's relationships (scale, contrast steps, layer count, the job of each accent); take the hero object from the client's world instead of recolouring the reference's.
+- **A universal quality pass.** For every task, in any stance: a template test, a list of AI tells, style cohesion, decoration that earns its place, and functional checks (console, keyboard, contrast, overflow, states, reduced motion, fallbacks for CDN and WebGL).
+- **Real imagery, honest demos.** The agent checks who can produce real images before designing, never fakes product renders in CSS, and labels invented content for fictional brands instead of faking social proof.
+- **Comparison before "done".** Fresh captures against the reference, aligned even when sizes and offsets differ, about three fix rounds, and a short report of what still differs and what was not verified.
+- **Plays well with other process.** When a project, knowledge base, DESIGN.md or another design skill owns the brief and art direction, this skill only reads references, builds effects and verifies.
 
 ## Install
 
@@ -52,7 +52,7 @@ npx skills add ArturKamnev/design-fidelity --list
 
 Manual install: copy `skills/design-fidelity/` into your agent's skills folder (`.claude/skills/`, `.agents/skills/`, `~/.claude/skills/`, `~/.agents/skills/`, …).
 
-**Optional tooling.** The bundled `scripts/refkit.py` needs Python 3.9+ and Pillow (`pip install pillow`; numpy makes palettes better). Screenshots use a local Chrome, Edge or Chromium, or Playwright if installed. Without Python the skill still works: the agent uses its own browser tool and compares crops by eye — the method matters more than the tool.
+**Optional tooling.** The bundled `scripts/refkit.py` needs Python 3.9+ and Pillow; numpy is needed for `align`, automatic `frame` detection and `--quad` (`pip install pillow numpy`). Screenshots use a local Chrome, Edge or Chromium, or Playwright if installed. Without Python the skill still works: the agent uses its own browser tool and compares crops by eye — the method matters more than the tool.
 
 ## Use
 
@@ -66,24 +66,31 @@ Design a landing page for <product>. No references — make it unmistakably ours
 This page looks AI-generated next to the reference. Find out why and fix it.
 ```
 
-What you get back: a short **Fidelity Brief** (references by role, measured values, signature details with their layers and traps), the build, and a report with the **discrepancy table**, the checks that actually ran, and every placeholder left.
+What you get back: the build and a short report — what does not match the reference and why, what was not verified, and which content is demo or placeholder.
 
 ### refkit
 
 ```bash
-python skills/design-fidelity/scripts/refkit.py grid ref.png
-python skills/design-fidelity/scripts/refkit.py sample ref.png .09 .48 .25 .48 --n 15 --radius 0 --vs shot.png
-python skills/design-fidelity/scripts/refkit.py shot index.html --size 1440x900 -o shot.png
-python skills/design-fidelity/scripts/refkit.py compare ref.png shot.png --region .3 .25 .7 .65
-python skills/design-fidelity/scripts/refkit.py diff ref.png shot.png
+K=skills/design-fidelity/scripts/refkit.py
+python $K frame mockup.png --to-width 1440          # pull the page out of a mockup, file px = design px
+python $K measure refkit-out/frame-mockup.png .40 .50 .60 .56 # exact bounds of an element inside a loose box
+python $K sample ref.png .09 .48 .25 .48 --n 15 --vs shot.png --align
+python $K shot index.html --size 1440x900 -o shot.png
+python $K compare ref.png shot.png --align
+python $K diff ref.png shot.png --region .3 .25 .7 .65 --shot-region .3 .25 .7 .65
 ```
+
+Regions are fractions (all values ≤ 1) or pixels. Every value is tagged `[measured]` or `[estimated]`.
 
 | Command | Purpose |
 |---|---|
-| `grid` | 10% grid for reading proportions |
-| `crop` | zoom into a detail before naming its layers |
-| `palette` | dominant colours and small saturated accents |
+| `frame` | find the design inside a mockup (auto on plain backgrounds), crop a `--box`, or flatten a tilted screen with `--quad` |
+| `measure` | exact content bounds of an element inside a loose box |
+| `align` | locate the reference inside a screenshot of another size or offset; refuses weak matches |
+| `grid` / `crop` | proportions on a 10% grid; zoom into a detail |
+| `palette` | dominant colours and small saturated accents, optionally in a region |
 | `sample` | colour profile along a line; `--vs` compares the same line in your build |
+| `contrast` | WCAG contrast ratio |
 | `shot` | fresh headless screenshot at a fixed viewport |
 | `compare` | reference, result and 50% overlay with grids |
 | `diff` | heat map + mean difference per cell |
@@ -109,24 +116,23 @@ Same model (Claude Sonnet), same prompts, same tools, empty folders. The only di
 | Self-driven fix rounds (median) | 1 | **2.5** |
 | Tokens per run (median) | 94k | 114k |
 
-One run per arm, so read these as signals. The cost is real: about 20% more tokens and twice the time, spent on measuring and checking.
+One run per arm, so read these as signals. The cost is real: about 20% more tokens and twice the time, spent on measuring and checking. These numbers are for version 1.
+
+**Version 2 against version 1.** Same model (Claude Opus), same task, same reference (a landing page inside a presentation frame), clean sessions, scored blind by a separate agent. Quality came out within run-to-run noise (blind scores 37 for v1, 39 and 36 for v2, out of 50; first-screen pixel difference 27.9 vs 28.8 and 30.1). Version 2 used 18–25% fewer tokens and produced no paperwork; both v2 runs cut the page out of the mockup with `frame` on their own. The weaker v2 run had skipped reading the reference properly, so 2.0.1 makes reading and comparing mandatory whenever a reference exists. Details in [`evals/v2-ab.md`](evals/v2-ab.md).
 
 ## Structure
 
 ```
 skills/design-fidelity/
-  SKILL.md                 the loop, hard rules, rationalizations (~1.8k tokens)
+  SKILL.md                 stance, the loop, rules, quality pass, refkit (~1.9k tokens)
   references/              loaded only when needed
-    analysis.md            measuring a reference, layer decomposition, traps
-    reproduction.md        build order, isolation, technique choice, fonts
-    adaptation.md          adapt, combine, extend a design system
-    art-direction.md       directions, identity tests, generic-AI tells
-    assets.md              the asset gate, image specs, integrating images
+    seeing.md              mockups, layout, type, colour, layer decomposition, traps, states
+    build.md               build order, technique choice, fonts, tokens, design systems, motion
+    adapt.md               adapting, combining references, inventing, section forms, mobile
+    verify.md              capture, aligned comparison, functional checks, when to stop
+    assets.md              who makes the images, image specs, fitting the page to images
     effects.md             recipes for light, glass, glow, grain, photos
-    motion.md              motion by role, mechanisms, checks
-    verification.md        capture, compare, discrepancy table, report
-  scripts/refkit.py        measure and compare images (Pillow)
-  assets/brief-template.md the Fidelity Brief
+  scripts/refkit.py        measure and compare images (Pillow, numpy optional)
 evals/                     tasks, fixtures, scoring script, results
 scripts/validate.py        spec + link check for the skill
 ```
@@ -135,7 +141,7 @@ scripts/validate.py        spec + link check for the skill
 
 - **Copywriting skills** (e.g. `human-copywriting`) own the words; design-fidelity checks that copy fits layouts and states.
 - **Project rules** (DESIGN.md, a design system, accessibility requirements) override any reference.
-- With another design skill in charge of style, use design-fidelity for analysis, reproduction and verification only.
+- With another design skill or a knowledge base in charge of process and style, design-fidelity reads references, builds effects and verifies — no second brief.
 
 ## Contributing
 

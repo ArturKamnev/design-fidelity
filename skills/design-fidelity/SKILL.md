@@ -1,93 +1,89 @@
 ---
 name: design-fidelity
-description: Use when building or fixing UI from a visual reference (screenshot, Dribbble shot, Figma frame, live site), adapting a reference to another brand or product, extending an existing design system with new sections or components, combining several references (page, section, component, effect), or creating original art direction for a site or app screen. Also use when a result looks generic, "AI-made", flatter or simpler than its reference, or when a design must be checked against a reference before calling it done.
+description: Use when UI must match, adapt or learn from a visual reference (screenshot, Dribbble or Behance shot, Figma frame, live site), when a page mixes reproduced, adapted and original parts, when extending an existing design system, or when a result looks flatter, cheaper or more generic than intended. Helps read references (also inside mockups), rebuild rich effects layer by layer, catch template-looking output, and check the build against the reference.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "2.0.1"
   author: ArturKamnev
 ---
 
 # Design Fidelity
 
-Agents lose visual quality in three places: they **describe** a reference instead of measuring it, they **substitute** a simpler technique for the one they saw, and they **stop** before comparing the result with the reference. This skill closes those three gaps. It works for any stack; the bundled `scripts/refkit.py` makes the measuring and comparing precise, but every step has a manual fallback.
+Visual quality gets lost in four places: the reference is **described** instead of measured, a **cheaper technique** replaces the one that was seen, work **stops** before the result is put next to the reference, and parts with no reference **drift into the category template**. This skill gives you tools and habits for those four. Design judgement stays yours.
 
-**Core rule: measure, layer, compare.** Numbers from the reference beat taste. A visible effect is a stack of layers, not one property. Nothing is "matching" until a fresh screenshot has been put next to the reference.
+## Who leads
 
-**Required output — every task except a one-line fix, a single component included:** a fidelity record built from [the template](assets/brief-template.md), written *before* the build and updated while verifying. Its name is `FIDELITY.md`; if the task already asks for a notes or report file, the record goes into that file instead. Your final message repeats its **Discrepancies** table and **Checks** list. A task without that record is not finished, however good the screenshot looks.
+If the project or a knowledge base already sets the process (DESIGN.md, a design system, a knowledge-base note such as a `START.md`, a design skill the user named), it owns reference selection, art direction, copy and the brief. Use this skill only to read references, build effects and verify. Don't write a second brief or run a second checklist. Visible copy goes to the copywriting skill if one is installed.
 
-## 1. Pick the mode
+## Choose a stance per part, not per page
 
-| Mode | Signal | Load |
-|---|---|---|
-| **Reproduce** | "build this", "match this screenshot/frame" | [analysis](references/analysis.md), [reproduction](references/reproduction.md) |
-| **Adapt** | reference + another brand, product, palette or content | analysis, [adaptation](references/adaptation.md) |
-| **Extend** | existing site or design system + new section/component | adaptation §Extend |
-| **Combine** | several references for one page | adaptation §Combine, analysis |
-| **Originate** | no reference, creative freedom, "make it not look AI" | [art-direction](references/art-direction.md) |
+For each section, component or effect, decide on its own:
+- **Reproduce**: match what you measure.
+- **Adapt**: keep the reference's relationships (proportions, contrast steps, layer count, light direction, rhythm) and change the content and brand.
+- **Invent**: no reference, or a better idea for this product.
 
-All modes produce the fidelity record and finish with [verification](references/verification.md). Load recipes from [effects](references/effects.md), [motion](references/motion.md) and [assets](references/assets.md) only for the effect, movement or image you are building. A one-line fix needs only the changed element checked at desktop and mobile widths.
+Mix the three freely. One page can reproduce the hero glow, adapt the navigation and invent the pricing section. Fidelity matters where the user asked for it; elsewhere you're free. Note a stance only when it isn't obvious.
 
-## 2. The loop
+## Work loop (scale it to the task)
 
-1. **Frame the job.** What the visitor must see, decide and do; what is fixed (brand, design system, facts, stack); what is free. Facts you were not given stay out of the page: no invented prices, reviews, counts, names, lists, logos or awards.
-   **Asset gate** — only if the design needs product renders, photos, realistic 3D objects or complex illustrations; otherwise skip it and ask nothing. Decide before choosing a direction:
-   - you have an image-generation tool → make the assets yourself;
-   - you don't, and the user's access is unknown → ask once whether they can generate images (if you cannot ask, treat it as "no");
-   - the user can → compose first, then hand over prompts, sizes, angles, transparency and exact paths (`ASSETS.md` for several) and build around sized slots;
-   - nobody can → redirect the art direction to what you can make well: licensed photos, or a design carried by type, layout, colour, data or procedural graphics.
-   Details: [assets](references/assets.md).
-2. **Analyze before code.** Open the reference image itself; a description of it is not a substitute. Measure layout, type, colour roles and the **2–4 signature details** — the ones that make it recognisable. For each signature detail, write its layers and the *trap*: the obvious cheaper technique and what it would lose.
-3. **Write the fidelity record before building** (see *Required output*) and fill it: references by role, one row per decision (`where · reference + region · measured values · adaptation + reason · check`), and the signature details with their layers, trap and check. Keep going without waiting for approval unless something blocking is unknown. One-line fixes are exempt.
-4. **Build the hardest signature detail first, alone,** and compare it zoomed in against the reference crop. Fix missing layers before it spreads to the rest of the page.
-5. **Assemble** with values in tokens. Real content, real states (hover, focus, active, error, empty), real widths.
-6. **Verify by comparison**, not by impression ([verification](references/verification.md)): fresh capture at the reference's viewport → whole-frame compare → for **each** signature detail a zoomed region compare plus `sample` lines across *and* along its edges → the functional checklist. Every difference goes into the Discrepancies table in `FIDELITY.md` *before* you judge the result.
-7. **Fix in batches**, re-shoot the same frames, up to three rounds, updating the table. Your final message contains the Discrepancies table and the Checks list exactly as in the template: every check marked done with its result, or **UNTESTED** with the reason.
+When a reference exists, steps 1 and 4 are never skipped, however small the task: read [seeing](references/seeing.md) before step 1 and [verify](references/verify.md) before step 4. Everything else scales.
 
-## 3. Hard rules
+1. **Look at the reference itself**, zoomed. If it sits inside a mockup or presentation, crop it first (`frame`). Find the **2–4 signature details**, the ones a viewer would miss first if they were gone. For each, name its layers from back to front and the **trap**: the obvious cheaper technique and what it would lose. Measure what you will check against: `measure`, `sample` across edges, `palette --region`. Write values you read off the pixels as plain numbers. Mark guesses with `~`.
+2. **Build the hardest signature detail first, on its own**, and compare it zoomed against the reference crop before it spreads through the page.
+3. **Assemble** with values in tokens: real content, real states, real widths.
+4. **Compare and fix.** Take a fresh capture, compare it with the reference (`compare`/`diff`, with `--align` or `--shot-region` when the frames differ), then each signature detail zoomed with `sample … --vs`. Name the layer that differs, fix in batches and capture again. Stop when no visible loss remains, or after about three rounds, and say what is still open.
+5. **Quality pass**, below. Always.
 
-- **No silent simplification.** If the reference has a gradient border with inner glow, a lit glass panel, a rendered 3D object or grain, the result has the same layers. When a technique is genuinely impossible here, say so in the Brief and in the report — never ship the cheaper version as if it matched.
-- **No homemade stand-ins for real imagery.** A product shot or realistic object is never replaced by a CSS, SVG, canvas or 3D model you improvised; follow the asset gate instead. Code-native graphics are welcome when they *are* the idea: shaders, procedural effects, ASCII, icons, abstract compositions, data visualisations. A missing image generator changes the direction, never the quality bar.
-- **Components, not just style.** For every page, name the reference for each key component or effect, not only for the overall look. Measure them at their own scale.
-- **No first-idea lock-in** (Originate, and Adapt with freedom): sketch at least three directions that differ in the leading image or the way the product is shown, name each one's risk, then choose. Recolours of one idea count as one direction.
-- **Keep the identity.** In Adapt and Combine, preserve the reference's *relationships* (proportions, contrast steps, layer count, light direction, rhythm) while content and brand become the client's. If the result could sell any other product with a logo swap, it is not done. If the new hero object keeps the reference object's silhouette in new colours, it is a recolour: take the object from the client's world.
-- **Done means compared.** Not done: "looks close", "palette matches", "only the hero checked", "screenshot not possible". If no capture is possible at all, the report starts with **UNTESTED: visual comparison not performed**.
+Short working notes help on long tasks: what you measured, what you decided and why. Keep them where the project keeps notes. No file or format is required.
 
-## 4. Rationalizations to reject
+## Rules that change the result
 
-| Thought | Reality |
+- **No silent simplification.** If the reference has a gradient edge with an inner glow, lit glass, grain or a rendered object, the build has those layers too. If a technique is impossible here, say so; never pass off the cheaper version as a match.
+- **No homemade stand-ins for real imagery.** A product shot or a realistic object is never redrawn in CSS, SVG or canvas. See [assets](references/assets.md). Code-native graphics are welcome when they *are* the idea.
+- **Adapting means relationships, not recolouring.** If the hero object keeps the reference's silhouette in new colours, take the object from the client's world instead.
+- **"Done" means compared.** Never claim a match without a fresh capture next to the reference. If capturing is impossible, say "visual comparison not done".
+- **Facts.** For a real business, invent no prices, reviews, client logos, counts or awards. For a **fictional brand or demo**, invented content is fine when it is plausible and the page says once, visibly, that it is a demo (footer, near prices or forms). Even then, never use real companies as clients or cite real certifications, press or awards, and prefer showing the product (a worked example, a calculator, sample data) over fake social proof such as logo walls, star ratings and testimonials.
+
+## Quality pass (every task, any stance)
+
+Look at a full-page capture at desktop and mobile widths:
+- **Template.** Cover the logo: could this page sell a competitor? Do most sections share one shape (a centred two-tone heading over three cards)? Choose each section's form from its content: comparison → table, process → sequence, object → scale and angle, data → a real chart.
+- **AI tells.** Purple or blue gradients and gradient text with no reason; glowing blobs; emoji or generic line icons as illustrations; uppercase tracked micro-labels everywhere; the same 16 px radius and grey 1 px border on everything; the same fade-up on every block; Inter at default tracking for display type; "Unlock / Elevate / Seamless" copy; a logo wall, star rating, stats band and testimonial slider stacked by habit.
+- **Cohesion.** One light logic, one edge and radius logic, one type system, and an accent with a defined job. Invented parts speak the language of the reproduced ones, or contrast with them on purpose.
+- **Decoration.** Remove each decoration mentally. If nothing gets harder to understand or feel, remove it for real or replace it with something concrete.
+- **Function.** Console clean; keyboard and visible focus; contrast measured at the worst spot; no overflow at 390 and 1440; hover, focus, error and empty states; reduced motion; anything loaded from a CDN or rendered with WebGL has a visible fallback, so the composition survives without it.
+
+How deep to explore alternatives is your call. Explore further when the first idea is the category default, or when the user asked for originality and you are close to copying. Make the alternatives real, not strawmen. Guidance: [adapt](references/adapt.md).
+
+## Report
+
+Keep it short: what was built and where; what does **not** match the reference and why; what was **not verified**; which content is demo or placeholder and what real material is needed. Don't repeat your notes.
+
+## References (load only what the task needs)
+
+| File | When |
 |---|---|
-| "It's one static component; a brief is overkill" | Components are where fidelity is lost. The record takes minutes and is what makes the comparison honest. |
-| "The task asked for NOTES.md, so no FIDELITY.md" | Put the record in NOTES.md. The content is required, not the file name. |
-| "A box-shadow/border approximates it" | Sample a line across the edge. Count the layers. Build all of them. |
-| "Close enough at thumbnail size" | Compare zoomed crops of the signature details; thumbnails hide every difference that matters. |
-| "The palette matches, so the colours are right" | Palettes average away falloff, glow depth and tinted shadows. Profile edges with `sample --vs`. |
-| "I'll fake the product render in CSS/SVG" | Asset gate: generate it, have the user generate it, or choose a direction that doesn't need it. |
-| "No image tool, so the page will be plainer" | Redirect the idea to type, layout, data, procedural graphics or licensed photos — at full quality. |
-| "The first concept is good" | Good first ideas are usually the category default. Compare three. |
-| "Adapting means recolouring" | Adapt the relationships to the new content; recolouring keeps the costume and loses the idea. |
-| "The new component can introduce a few new values" | Every new colour, size or radius must come from the system's tokens or be added to them with a reason. |
-| "Hero is checked, the rest is similar" | Check the full path, every section and state, at desktop and mobile. |
-| "The diff number went down, so it's fixed" | Numbers point to regions. Look at the zoomed pair and name the layer that differs. |
-| "Contrast/keyboard/console look fine" | Measure them (`refkit contrast`, Tab through, read the console) or mark them UNTESTED. |
-| "I can't start a server, so I'll skip it" | `refkit shot FILE` captures local files; for the console use any browser tool on the file, or report UNTESTED. |
+| [seeing](references/seeing.md) | reading a reference: mockups, layout, type, colour, layer decomposition, traps, states, motion from stills |
+| [build](references/build.md) | build order, layer stacking, choosing techniques, fonts, tokens, extending a design system, motion, technical floor |
+| [effects](references/effects.md) | recipes: glowing outline, glass, shadows, lit surfaces, arcs, grain, mesh, per-line headings, photo grading, hotspots |
+| [adapt](references/adapt.md) | adapting and combining references, inventing a direction, identity |
+| [assets](references/assets.md) | photos, renders, 3D, parallax sets: who makes them, specs, fitting the page to them |
+| [verify](references/verify.md) | capture, comparing, mobile, motion, functional checks |
 
-## 5. Tools
+## refkit
 
-`python <skill-dir>/scripts/refkit.py` (Pillow; numpy optional). Coordinates are fractions 0–1.
+`python <skill-dir>/scripts/refkit.py <command>` (needs Pillow; numpy recommended). A region is four numbers: if all are ≤ 1 they are fractions of the image, otherwise pixels. Output is tagged `[measured]` or `[estimated]`.
 
 | Command | Use |
 |---|---|
-| `grid IMG` | 10% grid to read proportions, margins, type size as % of width |
-| `crop IMG x0 y0 x1 y1 --scale 3` | zoom a detail before naming its layers |
-| `palette IMG` | colour roles and small saturated accents |
-| `sample IMG x1 y1 x2 y2 --n 15 [--radius 0] [--vs SHOT]` | profile across an edge, glow or gradient; `--vs` compares the same line in your build |
-| `shot URL\|FILE --size WxH -o OUT` | fresh headless capture at the reference viewport |
-| `compare REF SHOT [--region …]` | side by side + 50% overlay with grids |
-| `diff REF SHOT [--region …]` | heat map + mean difference per cell: shows *where* it is off |
-| `contrast IMG x0 y0 x1 y1` / `--fg HEX --bg HEX` | WCAG contrast of text on its worst background |
+| `frame IMG [--to-width 1440]` · `--box …` · `--quad …` | pull the design out of a mockup (auto on plain backgrounds), crop a box, or flatten a tilted screen; `--to-width` makes file px = design px |
+| `grid IMG` · `crop IMG box --scale 3` | read proportions; zoom a detail before naming its layers |
+| `measure IMG box [--design-width 1440]` | exact bounds of the element inside a loose box |
+| `palette IMG [--region box]` | colour roles and small saturated accents |
+| `sample IMG x1 y1 x2 y2 --n 15 [--radius 0] [--vs SHOT --align]` | profile across an edge, glow or gradient, against the same line in the build |
+| `align REF SHOT` | where the reference sits in your capture (scale and offset) when the sizes differ |
+| `compare` / `diff REF SHOT [--region …] [--align \| --shot-region …]` | side by side + overlay; heat map with a score per cell |
+| `contrast IMG box` · `--fg HEX --bg HEX` | WCAG contrast at the worst background |
+| `shot URL\|FILE --size WxH` | fresh headless capture, local files included |
 
-Without Python: capture with any browser tool, open the reference and your capture at the same zoom, and compare crops of each signature detail side by side. The method matters more than the tool.
-
-## 6. Working with other skills
-
-Text on the page belongs to the user's copywriting skill if one is installed (for example `human-copywriting`): apply it to headings, CTAs and microcopy; this skill only checks that copy fits the layout and states. Project rules (DESIGN.md, an existing design system, accessibility requirements) override any reference. When another design skill owns the project's style, use this skill for analysis, reproduction and verification and do not run two competing design processes.
+Without Python, open the reference and your capture at the same zoom and compare crops of each signature detail. The method matters more than the tool.

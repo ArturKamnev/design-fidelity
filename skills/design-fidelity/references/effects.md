@@ -1,6 +1,6 @@
 # Effects recipes
 
-Read only the section you need. Measure the reference first (`crop`, `palette`, `sample` across edges), then put the measured values into the recipe. Each recipe is the simplest technique that keeps all the layers; dropping a layer to simplify the code is what makes results look cheap.
+Read only the section you need. Every number here is a **starting point**: replace colours, sizes, blurs and opacities with values measured from your reference (`crop`, `palette`, `sample` across edges). Each recipe is the simplest technique that keeps all the layers; dropping a layer to simplify the code is what makes results look cheap.
 
 ## Contents
 - Gradient outline with inner glow
@@ -182,4 +182,4 @@ Points are real buttons; lines are SVG.
   <div id="spec-1" class="callout glass" hidden>…</div>
 </div>
 ```
-Layers of a refined hotspot: bright core (6–8 px) → soft bloom (~5× the core) → thin ring (~4×) → 1 px leader line drawn with `stroke-dashoffset`. On mobile, callouts become a list under the image. Anchor positions to image coordinates ([assets §4](assets.md#4-when-the-images-arrive)).
+Layers of a refined hotspot: bright core (6–8 px) → soft bloom (~5× the core) → thin ring (~4×) → 1 px leader line drawn with `stroke-dashoffset`. On mobile, callouts become a list under the image. Anchor positions to image coordinates ([assets](assets.md#when-the-images-arrive)).
