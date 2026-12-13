@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln Street — shared pottery studio, Lisbon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1d3f8f;--bone:#f3eee4;--iron:#a8432a;--ink:#14213f;--line:rgba(29,63,143,.2)}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bone);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.hero{position:relative;height:900px;min-height:900px;max-width:1440px;margin:0 auto;overflow:hidden;padding:0 48px}
+.cols{position:absolute;inset:0 48px;display:grid;grid-template-columns:repeat(4,1fr);pointer-events:none}
+.cols i{border-left:1px solid var(--line);padding:92px 0 0 10px;font:11px 'JetBrains Mono',monospace;color:rgba(20,33,63,.55);font-style:normal}
+.cols i:last-child{border-right:1px solid var(--line)}
+nav{position:relative;z-index:5;height:72px;border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between}
+.logo{font:400 28px 'Instrument Serif',Georgia,serif;letter-spacing:-.01em;color:var(--blue)}
+.links{display:flex;gap:36px;font-size:14px}
+.links a{color:inherit;text-decoration:none}
+.btn{display:inline-block;background:var(--ink);color:var(--bone);font-size:14px;font-weight:500;padding:12px 20px;border-radius:99px;text-decoration:none}
+.vase{position:absolute;right:150px;top:104px;width:560px;height:720px;z-index:1}
+h1{position:absolute;z-index:3;left:40px;top:172px;font:400 214px/.86 'Instrument Serif',Georgia,serif;letter-spacing:-.045em;color:var(--ink)}
+h1 span{display:block}
+h1 .l2{margin-left:150px}
+h1 em{color:var(--iron);font-style:italic;letter-spacing:-.04em}
+.lede{position:absolute;z-index:4;left:52px;top:638px;width:340px;font-size:17px;line-height:1.5}
+.cta{position:absolute;z-index:4;left:52px;top:760px;display:flex;align-items:center;gap:20px}
+.cta .btn{background:var(--iron);padding:16px 26px;font-size:15px}
+.cta a.t{color:inherit;font-size:15px;border-bottom:1px solid var(--ink);padding-bottom:2px;text-decoration:none}
+.stamp{position:absolute;z-index:5;left:590px;top:586px;width:134px;height:134px;border-radius:50%;background:var(--ink);color:var(--bone);display:grid;place-content:center;text-align:center;transform:rotate(-8deg)}
+.stamp b{font:400 38px/1 'Instrument Serif',serif}
+.stamp small{font:10px/1.5 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.side{position:absolute;z-index:4;right:68px;top:206px;writing-mode:vertical-rl;font:11px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(20,33,63,.7)}
+.stats{position:absolute;z-index:4;left:940px;top:640px;width:452px;border-top:1px solid var(--ink);display:grid;grid-template-columns:1.2fr 1fr;padding:22px 0 18px 20px;background:var(--bone)}
+.stats div{display:flex;flex-direction:column;gap:4px}
+.stats small{font:10px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.stats b{font:400 60px/1 'Instrument Serif',serif;letter-spacing:-.03em;color:var(--ink)}
+.stats b i{font:400 15px Inter,sans-serif;letter-spacing:0;margin-left:4px}
+@media (max-width:760px){
+.hero{height:auto;min-height:0;padding:0 20px 40px}
+.cols{inset:0 20px;grid-template-columns:repeat(2,1fr)}
+.cols i:nth-child(n+3){display:none}
+.cols i:nth-child(2){border-right:1px solid var(--line)}
+nav{height:60px}.links{display:none}
+.logo{font-size:24px}.btn{padding:10px 16px;font-size:13px}
+.vase{position:relative;right:auto;top:auto;width:78%;height:auto;margin:150px auto 0;display:block;aspect-ratio:560/720}
+h1{position:absolute;left:14px;top:96px;font-size:92px;line-height:.88}
+h1 .l2{margin-left:46px}
+.lede,.cta,.stats,.stamp,.side{position:relative;left:auto;top:auto;right:auto}
+.lede{width:auto;margin-top:28px}
+.cta{margin-top:24px}
+.stamp{width:104px;height:104px;position:absolute;right:18px;top:430px;left:auto}
+.stamp b{font-size:30px}.stamp small{font-size:8px}
+.side{display:none}
+.stats{width:auto;margin-top:36px}
+.stats b{font-size:48px}
+}
+</style>
+</head>
+<body>
+<main class="hero">
+  <div class="cols"><i>01</i><i>02</i><i>03</i><i>04</i></div>
+  <nav>
+    <span class="logo">Kiln Street</span>
+    <div class="links"><a href="#">Wheel time</a><a href="#">Firings</a><a href="#">Beginner course</a><a href="#">Studio</a></div>
+    <a class="btn" href="#course">Join the next course</a>
+  </nav>
+
+  <svg class="vase" viewBox="0 0 560 720" aria-hidden="true">
+    <defs>
+      <radialGradient id="g" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#6f8fd6"/><stop offset=".35" stop-color="#2b54ad"/><stop offset=".8" stop-color="#1d3f8f"/><stop offset="1" stop-color="#132b66"/></radialGradient>
+      <radialGradient id="s" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1d3f8f" stop-opacity=".22"/><stop offset="1" stop-color="#1d3f8f" stop-opacity="0"/></radialGradient>
+      <clipPath id="c"><path id="p" d="M215 20h130c10 0 12 12 6 22-10 20-12 52-8 74 80 36 177 120 177 270 0 150-95 250-195 250h-90c-100 0-195-100-195-250 0-150 97-234 177-270 4-22 2-54-8-74-6-10-4-22 6-22z"/></clipPath>
+    </defs>
+    <ellipse cx="280" cy="705" rx="260" ry="14" fill="url(#s)"/>
+    <use href="#p" fill="url(#g)"/>
+    <g clip-path="url(#c)" stroke="#f3eee4" stroke-width="2.5" opacity=".9">
+      <path d="M0 380H560M0 408H560M0 436H560M0 464H560M0 492H560M0 520H560M0 548H560M0 576H560M0 604H560M0 632H560M0 660H560M0 688H560"/>
+    </g>
+    <path d="M200 40h160" stroke="#f3eee4" stroke-opacity=".35" stroke-width="3"/>
+  </svg>
+
+  <h1><span>Make it.</span><span class="l2">We’ll <em>fire</em> it.</span></h1>
+  <div class="side">Lisbon · Shared pottery studio</div>
+
+  <p class="lede">Rent wheel time by the session, shelf your work, and we load it into one of our two gas kilns. Never thrown a pot? Start with the four-week course.</p>
+  <div class="cta" id="course"><a class="btn" href="#">Book a first session</a><a class="t" href="#">How firing works</a></div>
+
+  <div class="stamp"><b>4 wks</b><small>Beginner course<br>from 1st Monday</small></div>
+
+  <div class="stats">
+    <div><small>Firings, gas kilns</small><b>Tue<i>&amp;</i>Fri</b></div>
+    <div><small>Wheels to rent</small><b>14</b></div>
+  </div>
+</main>
+</body>
+</html>

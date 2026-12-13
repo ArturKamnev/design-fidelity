@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold &amp; Thread — hand bookbinding studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,0..100;1,9..144,400..600,0..100&family=Work+Sans:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <b>Fold &amp; Thread</b>
+    <nav aria-label="Main"><a href="#services">Services</a><a href="#prices">Prices</a><a href="#signup">Workshops</a><a href="#">Journal</a><a href="#">Visit</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="label">Hand bookbinding · Glasgow</span>
+        <h1>Books sewn <i>by hand</i>, made to be <span class="stitch">opened</span>.</h1>
+        <p>We rebind family bibles, sew notebooks for studios and repair the spines that cheap glue gave up on.</p>
+        <p style="margin-top:var(--space-4)"><a class="btn" href="#services">See what we bind</a> <a class="btn btn--ghost" href="#">Book a repair slot</a></p>
+      </div>
+      <figure class="plate">
+        <svg viewBox="0 0 200 240" aria-hidden="true" fill="none" stroke="#16150f" stroke-width="2">
+          <rect x="30" y="20" width="140" height="200"/>
+          <path d="M30 20 L20 30 L20 230 L160 230 L170 220"/>
+          <path d="M100 20 V220" stroke="#2f4bd8" stroke-dasharray="10 8"/>
+        </svg>
+        <figcaption class="label">Plate 01 · Coptic stitch</figcaption>
+      </figure>
+    </section>
+
+    <section class="services" id="services">
+      <span class="label">Services</span>
+      <h2>Three things we do, and do slowly.</h2>
+      <div class="svc"><span class="n">01</span><h3>Restoration</h3><p>New spine and endpapers, original boards kept wherever they hold.</p><span class="t">3–6 weeks</span></div>
+      <div class="svc"><span class="n">02</span><h3>Studio editions</h3><p>Runs of 20–200 sewn notebooks for shops, studios and weddings.</p><span class="t">4 weeks</span></div>
+      <div class="svc"><span class="n">03</span><h3>Workshops</h3><p>Saturday classes: you leave with a book you sewed yourself.</p><span class="t">1 day</span></div>
+    </section>
+
+    <section class="services prices" id="prices">
+      <span class="label">Prices</span>
+      <h2>What it costs, plainly.</h2>
+      <div class="svc"><span class="n">01</span><h3>Restoration</h3><p>Per book, depending on size and condition.</p><span class="price">from £180</span></div>
+      <div class="svc"><span class="n">02</span><h3>Studio editions</h3><p>Per book, minimum run of 20.</p><span class="price">from £14</span></div>
+      <div class="svc"><span class="n">03</span><h3>Workshops</h3><p>Per person, materials included.</p><span class="price">£95</span></div>
+    </section>
+
+    <section class="services signup" id="signup">
+      <div class="signup__intro">
+        <span class="label">Workshop sign-up</span>
+        <h2>Pick a Saturday, sew a book.</h2>
+        <p>Three dates in March. Tell us which suits you.</p>
+      </div>
+      <form class="form" id="signup-form" novalidate>
+        <div class="field"><label for="f-name" class="label">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-email" class="label">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <fieldset class="field">
+          <legend class="label">Saturday</legend>
+          <label class="choice"><input type="radio" name="date" value="7 March" required><span>7 March</span></label>
+          <label class="choice"><input type="radio" name="date" value="14 March"><span>14 March</span></label>
+          <label class="choice"><input type="radio" name="date" value="21 March"><span>21 March</span></label>
+        </fieldset>
+        <div class="form__act"><button class="btn" type="submit">Request a place</button></div>
+        <p class="form__note" id="form-note" role="status">Online sign-up isn’t switched on yet. This form doesn’t send anything.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer label">Fold &amp; Thread is a fictional studio used as a test fixture.</footer>
+</div>
+<script>
+document.getElementById('signup-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,n=document.getElementById('form-note'),bad=!f.checkValidity();
+  n.classList.toggle('is-error',bad);
+  n.textContent=bad?'Please fill in your name, a valid email and pick a Saturday.':'Nothing has been sent: online sign-up isn’t open yet, so your place is not requested.';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slack Water – tide, water temperature and the next calm window for Cornish sea swimmers</title>
+<meta name="description" content="Free iOS and Android app for cold-water sea swimmers on the Cornish coast. Tide state, water temperature and the next slack-water window for 40 beaches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#06151c; --ink-2:#0b2530; --deep:#0f3a47; --chalk:#e9f0ec; --chalk-2:#d5dfd9;
+  --mute:#93adb1; --mute-ink:#47636a; --buoy:#ff7a3d; --buoy-ink:#b3400f;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --pad:clamp(20px,4.4vw,64px);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--chalk);font:400 17px/1.55 var(--sans);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--buoy);outline-offset:3px}
+.mono{font-family:var(--mono);font-feature-settings:"tnum"}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:max(100vh,780px);display:grid;grid-template-rows:auto auto 1fr;background:radial-gradient(120% 80% at 80% 100%,#0d3441 0%,var(--ink) 62%)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:26px var(--pad) 0}
+.mark{font:600 15px/1 var(--sans);letter-spacing:.01em;display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark i{width:22px;height:10px;border-top:2px solid var(--chalk);border-radius:50%/100% 100% 0 0;position:relative}
+.mark i::after{content:"";position:absolute;left:50%;top:-5px;width:6px;height:6px;margin-left:-3px;background:var(--buoy);border-radius:50%}
+.nav a.get{font:500 14px/1 var(--sans);text-decoration:none;border:1px solid #ffffff40;padding:11px 16px;border-radius:99px;transition:background .2s,border-color .2s}
+.nav a.get:hover{background:#ffffff14;border-color:#ffffff80}
+.headline{display:grid;grid-template-columns:minmax(0,7.4fr) minmax(0,3.6fr);gap:var(--pad);align-items:end;padding:clamp(40px,7vh,84px) var(--pad) 0}
+h1{font:400 clamp(54px,8.6vw,128px)/.93 var(--serif);letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--buoy)}
+.lede{max-width:34ch;color:#c4d4d3;font-size:18px;padding-bottom:10px}
+.lede p+p{margin-top:22px}
+.lede .cta{margin-top:26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;font:600 15px/1 var(--sans);text-decoration:none;background:var(--buoy);color:#1a0a02;transition:transform .15s,background .2s}
+.btn:hover{background:#ff8f59}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--chalk);border:1px solid #ffffff55}
+.btn.ghost:hover{background:#ffffff14}
+
+.scope{position:relative;align-self:stretch;margin-top:clamp(28px,5vh,56px);min-height:360px}
+#tide{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.readout{position:absolute;left:var(--pad);right:var(--pad);top:0;display:flex;gap:clamp(18px,3.2vw,52px);flex-wrap:wrap;pointer-events:none}
+.readout div{min-width:0}
+.readout dt{font:400 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.readout dd{font:400 clamp(26px,3.2vw,44px)/1.1 var(--serif);margin-top:6px;white-space:nowrap}
+.readout dd small{font:400 .42em/1 var(--mono);color:var(--mute);margin-left:4px}
+.readout .state.slack dd{color:var(--buoy)}
+.scrub{position:absolute;left:0;right:0;bottom:0;height:100%;opacity:0;cursor:ew-resize;width:100%}
+.scrub:focus-visible+*{}
+.eg{position:absolute;right:var(--pad);bottom:12px;font:400 11.5px/1.3 var(--mono);color:var(--mute);text-align:right;pointer-events:none}
+
+/* ---------- section 1 ---------- */
+.s1{background:var(--chalk);color:var(--ink);padding:clamp(72px,11vw,148px) var(--pad)}
+.s1 header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr);gap:var(--pad);margin-bottom:clamp(40px,6vw,84px);align-items:end}
+h2{font:400 clamp(40px,5.6vw,84px)/.98 var(--serif);letter-spacing:-.015em}
+.s1 header p{color:var(--mute-ink);max-width:44ch;font-size:18px}
+.ledger{list-style:none;padding:0;border-top:1px solid var(--ink)}
+.ledger li{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,3.3fr) minmax(0,2.8fr) minmax(0,3fr);gap:var(--pad);align-items:center;padding:clamp(26px,3.2vw,44px) 0;border-bottom:1px solid #06151c33}
+.ledger .k{font:500 12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute-ink)}
+.ledger .v{font:400 clamp(44px,6.2vw,96px)/.9 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.ledger .v small{font:400 .3em/1 var(--mono);letter-spacing:0;color:var(--mute-ink);margin-left:8px}
+.ledger p{font-size:16px;color:#2c4750;max-width:36ch}
+.viz{width:100%;height:56px;display:block;overflow:visible}
+
+/* ---------- section 2 ---------- */
+.s2{background:var(--ink-2);padding:clamp(72px,11vw,148px) var(--pad) clamp(44px,5vw,64px);position:relative}
+.s2 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr);gap:var(--pad);align-items:start}
+.s2 h2{max-width:11ch}
+.src{list-style:none;padding:0;counter-reset:s}
+.src li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:22px 0;border-top:1px solid #ffffff2a}
+.src li:last-child{border-bottom:1px solid #ffffff2a}
+.src li::before{content:"0" counter(s);font:400 13px/1.9 var(--mono);color:var(--buoy)}
+.src b{display:block;font:600 18px/1.3 var(--sans);margin-bottom:4px}
+.src span{color:#b7cbca;font-size:16px}
+.ruler{margin-top:clamp(56px,8vw,112px)}
+.ruler h3{font:400 clamp(26px,2.8vw,38px)/1.1 var(--serif);margin-bottom:20px}
+.ticks{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:clamp(2px,.45vw,7px);height:84px;align-items:end;list-style:none;padding:0}
+.ticks button{all:unset;display:block;width:100%;height:100%;cursor:pointer;position:relative}
+.ticks button::before{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:#ffffff33;border-radius:1px;transition:background .15s}
+.ticks button:hover::before{height:80%}
+.ticks button:hover::before,.ticks button[aria-pressed=true]::before{background:var(--buoy)}
+.ticks button:focus-visible{outline:2px solid var(--buoy);outline-offset:2px}
+.ticks li{height:100%}
+.tickmsg{margin-top:14px;font:400 13px/1.5 var(--mono);color:var(--mute);min-height:2.6em}
+.final{margin-top:clamp(56px,8vw,112px);padding-top:clamp(36px,5vw,64px);border-top:1px solid #ffffff2a;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:var(--pad);align-items:end}
+.s2 .final h2{max-width:none;font-size:clamp(40px,5.6vw,84px)}
+.final .cta{justify-content:flex-start}
+.safety{margin-top:clamp(48px,6vw,80px);font-size:14px;line-height:1.6;color:var(--mute);max-width:78ch}
+.safety b{color:var(--chalk);font-weight:500}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:36px;font:400 12px/1.4 var(--mono);color:var(--mute)}
+
+/* ---------- mobile ---------- */
+@media (max-width:860px){
+  body{font-size:16px}
+  .hero{min-height:0}
+  .scope{height:500px}
+  .headline{grid-template-columns:1fr;gap:26px;padding-top:44px}
+  h1{font-size:clamp(52px,16vw,76px)}
+  .lede{max-width:none}
+  .scope{min-height:430px;margin-top:30px}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+  .readout dd{font-size:30px}
+  .eg{left:var(--pad);right:var(--pad);text-align:left;bottom:8px}
+  .s1 header,.s2 .top,.final{grid-template-columns:1fr;gap:28px}
+  .ledger li{grid-template-columns:1fr;gap:14px}
+  .ledger .v{font-size:clamp(54px,18vw,84px)}
+  .viz{height:48px}
+  .btn{flex:1 1 100%;justify-content:center}
+  .nav a.get{padding:12px 16px}
+  .ticks{height:64px}
+  .s2 h2{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="#top"><i aria-hidden="true"></i>Slack Water</a>
+    <a class="get" href="#get">Get the app</a>
+  </nav>
+
+  <div class="headline">
+    <h1>Get in when the sea <em>holds still.</em></h1>
+    <div class="lede">
+      <p>Tide state, water temperature and the next calm slack-water window for 40 Cornish beaches. Free on iOS and Android.</p>
+      <div class="cta"><a class="btn" href="#get">Get Slack Water</a><a class="btn ghost" href="#readings">What it shows</a></div>
+    </div>
+  </div>
+
+  <div class="scope" id="scope">
+    <svg id="tide" role="img" aria-label="Example tide curve for one day with four slack-water windows shaded. Use the slider to read height and flow at any time."></svg>
+    <dl class="readout" aria-live="polite">
+      <div><dt>Time</dt><dd id="r-time" class="mono">15:40</dd></div>
+      <div><dt>Height</dt><dd id="r-h">3.4<small>m</small></dd></div>
+      <div class="state" id="r-state"><dt>Flow</dt><dd id="r-flow">Ebbing</dd></div>
+      <div><dt>Next slack</dt><dd id="r-next">17:50–18:40</dd></div>
+    </dl>
+    <input class="scrub" id="scrub" type="range" min="0" max="1439" step="5" value="940" aria-label="Time of day, example tide">
+    <p class="eg">Example day, sample tide. Drag across the curve.</p>
+  </div>
+</section>
+
+<section class="s1" id="readings">
+  <header>
+    <h2>Three readings. One decision.</h2>
+    <p>Before you walk down, you want to know whether the water is moving, how cold it is, and when it will be at its quietest. Slack Water puts those three on one line per beach.</p>
+  </header>
+  <ul class="ledger">
+    <li>
+      <span class="k">Tide state</span>
+      <span class="v">Ebbing<small>3.4 m</small></span>
+      <svg class="viz" viewBox="0 0 240 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C30 40 40 6 70 6 S110 40 140 40 S180 6 210 6 L240 6" fill="none" stroke="#06151c" stroke-width="2"/><circle cx="104" cy="26" r="5" fill="#ff7a3d"/></svg>
+      <p>Rising, falling or standing, and how far from the next high or low water, read from public tide tables.</p>
+    </li>
+    <li>
+      <span class="k">Water temperature</span>
+      <span class="v">11.4<small>°C</small></span>
+      <svg class="viz" viewBox="0 0 240 56" aria-hidden="true"><line x1="0" y1="28" x2="240" y2="28" stroke="#06151c" stroke-width="2"/><g stroke="#06151c" stroke-width="1.5"><line x1="0" y1="20" x2="0" y2="36"/><line x1="80" y1="22" x2="80" y2="34"/><line x1="160" y1="22" x2="160" y2="34"/><line x1="240" y1="20" x2="240" y2="36"/></g><circle cx="96" cy="28" r="7" fill="#ff7a3d"/><g font-family="JetBrains Mono,monospace" font-size="11" fill="#47636a"><text x="0" y="54">6</text><text x="76" y="54">10</text><text x="156" y="54">14</text><text x="228" y="54">18</text></g></svg>
+      <p>The latest reading from nearby buoy data, on a scale made for people who swim in it without a wetsuit.</p>
+    </li>
+    <li>
+      <span class="k">Next slack water</span>
+      <span class="v">17:50<small>to 18:40</small></span>
+      <svg class="viz" viewBox="0 0 240 56" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="22" width="240" height="12" fill="#06151c1f"/><rect x="170" y="14" width="36" height="28" fill="#ff7a3d"/><line x1="96" y1="6" x2="96" y2="50" stroke="#06151c" stroke-width="2"/></svg>
+      <p>The window when the tide stops pushing, either side of high or low water. The ink line is now; the orange block is the quiet.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="s2" id="get">
+  <div class="top">
+    <h2>Public data, no guesswork.</h2>
+    <ol class="src">
+      <li><div><b>Tide tables</b><span>Heights and times of high and low water come from public tide tables.</span></div></li>
+      <li><div><b>Buoy data</b><span>Water temperature comes from public buoy readings near the coast.</span></div></li>
+      <li><div><b>Slack window</b><span>We find where the flow drops towards zero around each high and low, and show it as a time range.</span></div></li>
+    </ol>
+  </div>
+
+  <div class="ruler">
+    <h3>Forty beaches along the Cornish coast.</h3>
+    <ul class="ticks" id="ticks" aria-label="40 beaches"></ul>
+    <p class="tickmsg" id="tickmsg">Select a mark to see how a beach reading is laid out. Sample values, not live.</p>
+  </div>
+
+  <div class="final">
+    <h2>Check the tide before you check the car park.</h2>
+    <div class="cta"><a class="btn" href="#get">Download for iOS</a><a class="btn ghost" href="#get">Download for Android</a></div>
+  </div>
+
+  <p class="safety"><b>Plan your swim, not just your slot.</b> Slack Water shows tide tables and buoy temperatures. It does not show rips, swell, weather, or your own limits, and cold water is dangerous. Swim with others, know your beach, and check local safety advice.</p>
+  <footer><span>Slack Water. Free for iOS and Android.</span><span>Tide and temperature data from public sources.</span></footer>
+</section>
+
+<script>
+(function(){
+  /* example day: high water 05:40 and 18:06, period 12.42 h, range 0.6–5.2 m */
+  var T=12.42, HW=5.6667, MEAN=2.9, AMP=2.3, THR=0.2;
+  var h=function(t){return MEAN+AMP*Math.cos(2*Math.PI*(t-HW)/T)};
+  var slope=function(t){return -AMP*2*Math.PI/T*Math.sin(2*Math.PI*(t-HW)/T)};
+  var maxS=AMP*2*Math.PI/T;
+  var isSlack=function(t){return Math.abs(slope(t))<THR*maxS};
+  var fmt=function(m){m=Math.round(m)%1440;if(m<0)m+=1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+  // slack windows: centred on each extreme
+  var wins=[];var half=Math.asin(THR)/(2*Math.PI)*T;
+  for(var k=-1;k<5;k++){var c=HW+k*T/2;if(c+half>0&&c-half<24)wins.push([c-half,c+half,k%2===0?'high':'low']);}
+  var svg=document.getElementById('tide'),scope=document.getElementById('scope'),scrub=document.getElementById('scrub');
+  var NS='http://www.w3.org/2000/svg';
+  var W,H,padL,padR,top,bot;
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+  var cur=null,now=940;
+  function draw(){
+    var r=scope.getBoundingClientRect();W=r.width;H=r.height;
+    var mob=W<700;
+    padL=mob?20:Math.max(24,W*.044);padR=padL;top=mob?H*.36:H*.34;bot=H-(mob?92:48);
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML='';
+    var X=function(t){return padL+(W-padL-padR)*t/24};
+    var Y=function(v){return bot-(bot-top)*(v-0.2)/5.4};
+    var defs=el('defs',{});
+    var g=el('linearGradient',{id:'wg',x1:0,y1:0,x2:0,y2:1},defs);
+    el('stop',{offset:'0','stop-color':'#1b6a7c','stop-opacity':.85},g);el('stop',{offset:'1','stop-color':'#0b2a35','stop-opacity':.15},g);
+    // slack bands
+    wins.forEach(function(w){
+      var x0=X(Math.max(0,w[0])),x1=X(Math.min(24,w[1]));
+      el('rect',{x:x0,y:top-18,width:x1-x0,height:(mob?H-48:H)-top+18,fill:'#ff7a3d','fill-opacity':.3});
+      el('line',{x1:x0,x2:x0,y1:top-18,y2:(mob?H-48:H),stroke:'#ff7a3d','stroke-opacity':.8,'stroke-width':1});
+      el('line',{x1:x1,x2:x1,y1:top-18,y2:(mob?H-48:H),stroke:'#ff7a3d','stroke-opacity':.8,'stroke-width':1});
+    });
+    // curve
+    var d='',pts=[];for(var t=0;t<=24.001;t+=.1){pts.push([X(t),Y(h(t))])}
+    pts.forEach(function(p,i){d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)});
+    el('path',{d:d+'L'+X(24)+' '+H+'L'+X(0)+' '+H+'Z',fill:'url(#wg)'});
+    // second, fainter swell line offset (previous cycle) for depth
+    var d2='';pts.forEach(function(p,i){d2+=(i?'L':'M')+p[0].toFixed(1)+' '+(p[1]+14+Math.sin(i/3)*1.5).toFixed(1)});
+    el('path',{d:d2,fill:'none',stroke:'#7fc0cf','stroke-opacity':.22,'stroke-width':1});
+    el('path',{d:d,fill:'none',stroke:'#e9f0ec','stroke-width':2.2,'stroke-linejoin':'round'});
+    // hour ticks
+    var step=mob?6:3,ly=mob?H-48:H-10;
+    for(var hh=0;hh<=24;hh+=step){
+      var x=X(hh);el('line',{x1:x,x2:x,y1:ly-24,y2:ly-16,stroke:'#93adb1','stroke-width':1});
+      el('text',{x:x,y:ly,'text-anchor':hh===0?'start':hh===24?'end':'middle',fill:'#93adb1','font-family':'JetBrains Mono,monospace','font-size':11.5}).textContent=String(hh%24).padStart(2,'0')+':00';
+    }
+    // extremes labels
+    for(var k=-1;k<5;k++){var c=HW+k*T/2;if(c<.6||c>23.4)continue;var hi=k%2===0;
+      el('text',{x:X(c),y:Y(h(c))+(hi?-12:22),'text-anchor':'middle',fill:'#c4d4d3','font-family':'JetBrains Mono,monospace','font-size':11.5}).textContent=(hi?'HW ':'LW ')+h(c).toFixed(1)+'m';}
+    // cursor
+    cur=el('g',{});
+    el('line',{id:'cl',x1:0,x2:0,y1:top-30,y2:bot+26,stroke:'#e9f0ec','stroke-width':1.2},cur);
+    el('circle',{id:'cc',r:7,fill:'#ff7a3d',stroke:'#06151c','stroke-width':3},cur);
+    svg._X=X;svg._Y=Y;place(now);
+  }
+  function place(m){
+    now=m;var t=m/60,x=svg._X(t),y=svg._Y(h(t));
+    cur.setAttribute('transform','translate('+x+',0)');
+    cur.querySelector('#cc').setAttribute('cy',y);
+    var sl=isSlack(t);
+    document.getElementById('r-time').textContent=fmt(m);
+    document.getElementById('r-h').innerHTML=h(t).toFixed(1)+'<small>m</small>';
+    var f=sl?'Slack':(slope(t)>0?'Flooding':'Ebbing');
+    document.getElementById('r-flow').textContent=f;
+    document.getElementById('r-state').classList.toggle('slack',sl);
+    var nx=null;for(var i=0;i<wins.length;i++){if(wins[i][1]>t){nx=wins[i];break}}
+    document.getElementById('r-next').textContent=nx?(fmt(Math.max(0,nx[0])*60)+'–'+fmt(nx[1]*60)):'tomorrow';
+    scrub.setAttribute('aria-valuetext',fmt(m)+', '+h(t).toFixed(1)+' metres, '+f);
+  }
+  scrub.addEventListener('input',function(){place(+scrub.value)});
+  function pt(e){var r=svg.getBoundingClientRect();var t=((e.clientX-r.left)-padL)/(W-padL-padR)*24;t=Math.max(0,Math.min(23.99,t));scrub.value=Math.round(t*60/5)*5;place(+scrub.value)}
+  scope.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.buttons)pt(e)});
+  scope.addEventListener('pointerdown',pt);
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(draw,60)});
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(draw);draw();
+
+  /* 40 marks */
+  var ul=document.getElementById('ticks'),msg=document.getElementById('tickmsg');
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  for(var i=1;i<=40;i++){
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Beach '+i+' of 40, sample');
+    
+    b.addEventListener('click',(function(n,b){return function(){
+      ul.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      msg.textContent='Beach '+String(n).padStart(2,'0')+' of 40. Sample layout: tide state, water temperature, next slack window. Real beach names and values appear in the app.';
+    }})(i,b));
+    li.appendChild(b);ul.appendChild(li);
+  }
+})();
+</script>
+</body>
+</html>

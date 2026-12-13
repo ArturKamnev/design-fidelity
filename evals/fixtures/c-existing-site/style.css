@@ -1,0 +1,76 @@
+/* Fold & Thread — bookbinding studio. Design tokens. */
+:root {
+  --paper: #f4f1ea;
+  --paper-2: #ebe6da;
+  --ink: #16150f;
+  --ink-2: #4a473d;
+  --rule: #16150f;
+  --thread: #2f4bd8;          /* the only accent: waxed linen thread */
+  --thread-soft: #2f4bd81a;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Work Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --step--1: 13px;
+  --step-0: 17px;
+  --step-1: 22px;
+  --step-3: 44px;
+  --step-5: 96px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 72px;
+  --space-6: 120px;
+  --edge: 2px solid var(--rule);
+  --offset: 6px 6px 0 var(--ink);
+}
+
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 var(--step-0)/1.55 var(--font-text); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--thread); outline-offset: 3px; }
+
+.wrap { max-width: 1200px; margin-inline: auto; padding-inline: var(--space-4); }
+
+.masthead { display: flex; justify-content: space-between; align-items: baseline; padding-block: var(--space-3); border-bottom: var(--edge); }
+.masthead b { font: 600 var(--step-1)/1 var(--font-display); letter-spacing: -.01em; }
+.masthead nav { display: flex; gap: var(--space-4); font: 400 var(--step--1)/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+.masthead nav a { text-decoration: none; }
+.masthead nav a:hover { text-decoration: underline; text-decoration-color: var(--thread); text-underline-offset: 4px; }
+
+.label { font: 400 var(--step--1)/1 var(--font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); }
+.label::before { content: "— "; color: var(--thread); }
+
+.hero { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-5); padding-block: var(--space-6) var(--space-5); }
+.hero h1 { font: 400 var(--step-5)/.92 var(--font-display); letter-spacing: -.035em; margin-top: var(--space-3); font-variation-settings: "SOFT" 100, "opsz" 144; }
+.hero h1 i { font-style: italic; }
+.hero h1 .stitch { text-decoration: underline dashed var(--thread) 3px; text-underline-offset: 12px; }
+.hero p { max-width: 34ch; margin-top: var(--space-4); color: var(--ink-2); }
+
+.plate { position: relative; align-self: end; aspect-ratio: 4 / 5; background: var(--paper-2); border: var(--edge); box-shadow: var(--offset); display: grid; place-items: center; }
+.plate svg { width: 70%; }
+.plate figcaption { position: absolute; left: var(--space-2); bottom: var(--space-2); }
+
+.btn { display: inline-flex; align-items: center; gap: var(--space-1); padding: 14px 22px; border: var(--edge); background: var(--ink); color: var(--paper);
+  font: 500 var(--step-0)/1 var(--font-text); text-decoration: none; box-shadow: none; transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translate(-3px, -3px); box-shadow: var(--offset); background: var(--thread); }
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--ghost:hover { background: var(--paper); }
+
+.services { border-top: var(--edge); padding-block: var(--space-5); }
+.services h2 { font: 400 var(--step-3)/1.05 var(--font-display); letter-spacing: -.02em; margin-top: var(--space-2); max-width: 18ch; }
+.svc { display: grid; grid-template-columns: 80px 1fr 1.4fr auto; gap: var(--space-4); align-items: baseline; padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
+.svc:first-of-type { margin-top: var(--space-4); border-top: 1px solid var(--rule); }
+.svc .n { font: 400 var(--step--1)/1 var(--font-mono); color: var(--thread); }
+.svc h3 { font: 500 var(--step-1)/1.2 var(--font-display); }
+.svc p { color: var(--ink-2); }
+.svc .t { font: 400 var(--step--1)/1 var(--font-mono); }
+
+.footer { border-top: var(--edge); padding-block: var(--space-4); display: flex; justify-content: space-between; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-block: var(--space-5) var(--space-4); }
+  .hero h1 { font-size: 56px; }
+  .svc { grid-template-columns: 1fr; gap: var(--space-1); }
+  .masthead nav { display: none; }
+}

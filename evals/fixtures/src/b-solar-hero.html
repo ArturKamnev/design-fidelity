@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture B — "Halden Solar" hero (reference source, hidden from agents)</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#efe9dd; --ink:#1b1a17; --mute:#6f6a60; --rule:#1b1a1726; --sun1:#ffd27a; --sun2:#ff7b3a; --sun3:#c8341e; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--paper); color:var(--ink); font-family:"Inter Tight", sans-serif; width:1440px; height:900px; overflow:hidden; position:relative; }
+  body::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.18; mix-blend-mode:multiply;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .cols { position:absolute; inset:0 48px; display:grid; grid-template-columns:repeat(6,1fr); pointer-events:none; }
+  .cols span { border-left:1px solid var(--rule); font:400 10px/1 "IBM Plex Mono", monospace; color:var(--mute); padding:104px 0 0 8px; letter-spacing:.08em; }
+  .cols span:last-child { border-right:1px solid var(--rule); }
+  nav { position:absolute; left:48px; right:48px; top:0; height:72px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--ink); font-size:14px; }
+  nav b { font-family:"Instrument Serif", serif; font-weight:400; font-size:26px; letter-spacing:-.01em; }
+  nav ul { display:flex; gap:36px; list-style:none; padding:0; }
+  nav a.cta { padding:12px 20px; border-radius:999px; background:var(--ink); color:var(--paper); text-decoration:none; }
+  .sun { position:absolute; left:640px; top:150px; width:620px; height:620px; border-radius:50%;
+    background: radial-gradient(circle at 50% 38%, #fff3cf 0%, var(--sun1) 22%, var(--sun2) 58%, var(--sun3) 100%);
+    box-shadow: 0 0 120px 10px #ff8a4a40; }
+  .sun::after { content:""; position:absolute; inset:0; border-radius:50%;
+    background: repeating-linear-gradient(0deg, transparent 0 22px, var(--paper) 22px 24px);
+    -webkit-mask: linear-gradient(transparent 52%, #000 52%); mask: linear-gradient(transparent 52%, #000 52%); }
+  h1 { position:absolute; left:44px; top:196px; font-family:"Instrument Serif", serif; font-weight:400; font-size:198px; line-height:.82; letter-spacing:-.035em; }
+  h1 em { font-style:italic; color:var(--sun3); }
+  h1 .l2 { display:block; padding-left:232px; }
+  .lede { position:absolute; left:52px; top:640px; width:330px; font-size:18px; line-height:1.4; }
+  .lede + .actions { position:absolute; left:52px; top:760px; display:flex; gap:12px; align-items:center; }
+  .actions a { font-size:15px; text-decoration:none; color:var(--ink); }
+  .actions .p { padding:16px 26px; border-radius:999px; background:var(--sun3); color:#fff4e6; box-shadow: inset 0 -2px 0 #0003; }
+  .actions .s { border-bottom:1px solid var(--ink); padding-bottom:2px; }
+  .stat { position:absolute; width:216px; padding:18px 0 0; border-top:1px solid var(--ink); }
+  .stat small { font:400 10px/1 "IBM Plex Mono", monospace; letter-spacing:.08em; color:var(--mute); text-transform:uppercase; }
+  .stat div { font-family:"Instrument Serif", serif; font-size:64px; line-height:1; margin-top:10px; letter-spacing:-.02em; }
+  .stat div sub { font-family:"Inter Tight"; font-size:16px; vertical-align:baseline; margin-left:4px; }
+  .s1 { left:1009px; top:640px; } .s2 { left:1009px+0; }
+  .s2 { left:1214px; top:640px; }
+  .tag { position:absolute; left:1300px; top:206px; writing-mode:vertical-rl; font:400 11px/1 "IBM Plex Mono", monospace; letter-spacing:.2em; color:var(--mute); }
+  .badge { position:absolute; left:592px; top:592px; width:132px; height:132px; border-radius:50%; background:var(--ink); color:var(--paper); display:grid; place-items:center; text-align:center; font:400 11px/1.4 "IBM Plex Mono", monospace; letter-spacing:.08em; rotate:-12deg; }
+  .badge b { display:block; font-family:"Instrument Serif"; font-weight:400; font-size:34px; letter-spacing:0; }
+</style>
+</head>
+<body>
+  <div class="cols"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span></div>
+  <nav><b>Halden</b><ul><li>Roofs</li><li>Batteries</li><li>Financing</li><li>Field notes</li></ul><a class="cta" href="#">Get a roof survey</a></nav>
+  <div class="sun"></div>
+  <h1>Your roof,<span class="l2">a <em>quiet</em> plant</span></h1>
+  <p class="lede">Panels, battery and paperwork for terraced houses in the North. One crew, one quote, installed in two days.</p>
+  <div class="actions"><a class="p" href="#">Check my roof</a><a class="s" href="#">How a survey works</a></div>
+  <div class="stat s1"><small>Typical install</small><div>2<sub>days</sub></div></div>
+  <div class="stat s2"><small>Roofs surveyed</small><div>1,240</div></div>
+  <div class="tag">EST. LEEDS · FIELD EDITION</div>
+  <div class="badge"><span><b>0%</b>APR FOR<br>10 YEARS</span></div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture A — thermostat card (reference source, hidden from agents)</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0c0f; --ink:#f2efe9; --mute:#8b8f98; --warm1:#ffb35c; --warm2:#ff5a2a; --cool:#5ab8ff; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; }
+  body { background:var(--bg); display:grid; place-items:center; font-family:Manrope, sans-serif; color:var(--ink); }
+  .card { position:relative; width:520px; height:640px; border-radius:44px; overflow:hidden; isolation:isolate;
+    background:
+      radial-gradient(70% 38% at 50% 0%, #2a2d35 0%, #17191e 60%, transparent 100%),
+      linear-gradient(#15171c, #0e0f12);
+    box-shadow: inset 0 1px 0 #ffffff24, inset 0 -1px 0 #00000080, 0 40px 80px -30px #000, 0 2px 0 #ffffff08; }
+  /* warm spill from the dial onto the lower card */
+  .card::before { content:""; position:absolute; left:50%; top:330px; width:520px; height:380px; translate:-50% 0; z-index:-1;
+    background: radial-gradient(50% 50% at 50% 40%, #ff6a2c33 0%, #ff6a2c12 45%, transparent 75%); filter:blur(18px); }
+  .card::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:.06; mix-blend-mode:overlay;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .top { position:absolute; left:40px; right:40px; top:36px; display:flex; justify-content:space-between; align-items:center; }
+  .room { font-size:15px; font-weight:500; letter-spacing:.01em; }
+  .room small { display:block; font:500 11px/1.6 "JetBrains Mono", monospace; color:var(--mute); letter-spacing:.08em; text-transform:uppercase; }
+  .mode { display:flex; gap:4px; padding:4px; border-radius:999px; background:#0a0b0e; box-shadow: inset 0 1px 2px #000c, 0 1px 0 #ffffff10; }
+  .mode span { font:500 11px/1 "JetBrains Mono", monospace; padding:8px 12px; border-radius:999px; color:var(--mute); letter-spacing:.06em; }
+  .mode .on { color:#1a0d05; background:linear-gradient(#ffc07a, #ff8a3d); box-shadow: inset 0 1px 0 #fff8, 0 4px 14px -4px #ff7a33cc; }
+  .dial { position:absolute; left:50%; top:118px; width:340px; height:340px; translate:-50% 0; }
+  .dial svg { position:absolute; inset:0; overflow:visible; }
+  .glow { position:absolute; inset:0; border-radius:50%; filter:blur(22px); opacity:.55;
+    background: conic-gradient(from 225deg, transparent 0deg, #ffb35c 4deg, #ff7a33 120deg, #ff4a24 190deg, transparent 196deg, transparent 360deg);
+    -webkit-mask: radial-gradient(closest-side, transparent 78%, #000 86%, #000 96%, transparent 100%); mask: radial-gradient(closest-side, transparent 78%, #000 86%, #000 96%, transparent 100%); }
+  .knob { position:absolute; left:50%; top:50%; width:236px; height:236px; translate:-50% -50%; border-radius:50%;
+    background: radial-gradient(120% 120% at 35% 25%, #2b2e35 0%, #16181c 55%, #0d0e11 100%);
+    box-shadow: inset 0 2px 1px #ffffff1f, inset 0 -8px 18px #00000099, 0 30px 40px -12px #000000d0, 0 0 0 1px #00000080, 0 0 0 9px #101115, 0 0 0 10px #ffffff0d; }
+  .knob::after { content:""; position:absolute; left:18%; top:9%; width:46%; height:22%; border-radius:50%;
+    background: radial-gradient(closest-side, #ffffff26, transparent); filter:blur(4px); }
+  .temp { position:absolute; inset:0; display:grid; place-content:center; text-align:center; }
+  .temp b { font-weight:300; font-size:92px; line-height:.9; letter-spacing:-.05em; background:linear-gradient(#ffffff, #cfc8bd); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .temp b sup { font-size:30px; letter-spacing:0; vertical-align:52px; margin-left:4px; -webkit-text-fill-color:#ff9a4a; }
+  .temp i { font:500 11px/1 "JetBrains Mono", monospace; font-style:normal; color:var(--mute); letter-spacing:.1em; margin-top:10px; }
+  .stats { position:absolute; left:28px; right:28px; bottom:28px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .stat { padding:16px 16px 14px; border-radius:22px; background:linear-gradient(#ffffff0d, #ffffff05); box-shadow: inset 0 1px 0 #ffffff1c, inset 0 0 0 1px #ffffff0a; }
+  .stat small { font:500 10px/1 "JetBrains Mono", monospace; letter-spacing:.1em; color:var(--mute); text-transform:uppercase; }
+  .stat div { margin-top:10px; font-size:22px; font-weight:600; letter-spacing:-.02em; }
+  .stat div em { font-style:normal; font-size:13px; font-weight:500; color:var(--mute); margin-left:2px; }
+  .bar { margin-top:10px; height:4px; border-radius:4px; background:#ffffff12; overflow:hidden; }
+  .bar i { display:block; height:100%; width:64%; border-radius:inherit; background:linear-gradient(90deg, #5ab8ff, #9ad4ff); box-shadow:0 0 10px #5ab8ff; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <div class="room"><small>Room · 02</small>Living room</div>
+      <div class="mode"><span>AUTO</span><span class="on">HEAT</span><span>ECO</span></div>
+    </div>
+    <div class="dial">
+      <div class="glow"></div>
+      <svg viewBox="0 0 340 340" aria-hidden="true">
+        <defs>
+          <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffcf7a"/><stop offset=".55" stop-color="#ff7a33"/><stop offset="1" stop-color="#ff3d1f"/>
+          </linearGradient>
+        </defs>
+        <g id="ticks"></g>
+        <circle cx="170" cy="170" r="150" fill="none" stroke="#ffffff10" stroke-width="10" stroke-linecap="round" pathLength="360" stroke-dasharray="270 360" transform="rotate(135 170 170)"/>
+        <circle cx="170" cy="170" r="150" fill="none" stroke="url(#arc)" stroke-width="10" stroke-linecap="round" pathLength="360" stroke-dasharray="186 360" transform="rotate(135 170 170)"/>
+        <circle cx="170" cy="170" r="150" fill="none" stroke="#fff3" stroke-width="2" stroke-linecap="round" pathLength="360" stroke-dasharray="186 360" transform="rotate(135 170 170)"/>
+      </svg>
+      <div class="knob"></div>
+      <div class="temp"><b>21.5<sup>°</sup></b><i>HEATING TO 22°</i></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Outside</small><div>−4<em>°C</em></div></div>
+      <div class="stat"><small>Humidity</small><div>41<em>%</em></div><div class="bar"><i></i></div></div>
+      <div class="stat"><small>Today</small><div>3.2<em>kWh</em></div></div>
+    </div>
+  </div>
+<script>
+  const g = document.getElementById('ticks');
+  for (let i = 0; i <= 54; i++) {
+    const a = (135 + i * 5) * Math.PI / 180, major = i % 6 === 0;
+    const r1 = 130, r2 = major ? 120 : 124;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', 170 + r1 * Math.cos(a)); l.setAttribute('y1', 170 + r1 * Math.sin(a));
+    l.setAttribute('x2', 170 + r2 * Math.cos(a)); l.setAttribute('y2', 170 + r2 * Math.sin(a));
+    l.setAttribute('stroke', i <= 37 ? (major ? '#ffb06acc' : '#ff9a5a66') : (major ? '#ffffff55' : '#ffffff22'));
+    l.setAttribute('stroke-width', major ? 2 : 1.2); l.setAttribute('stroke-linecap', 'round');
+    g.appendChild(l);
+  }
+</script>
+</body>
+</html>

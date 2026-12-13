@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slack Water: tide, water temperature and the next calm window for Cornish sea swimmers</title>
+<meta name="description" content="Slack Water is a free iOS and Android app for cold-water swimmers on the Cornish coast. Tide state, water temperature and the next slack water window for 40 beaches.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Ccircle cx=%275%27 cy=%275%27 r=%274%27 fill=%27%23e8541e%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d2b33; --ink-2:#14404b; --deep:#08201f;
+  --paper:#f1ece0; --paper-2:#e6dfce; --foam:#cfe3dc;
+  --buoy:#e8541e; --buoy-dark:#b93c0f;
+  --muted:#4d6468;
+  --serif:'Fraunces',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:3px}
+.wrap{max-width:1296px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em}
+
+/* HERO */
+.hero{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+.logo{font-family:var(--serif);font-size:1.35rem;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--buoy);display:block}
+nav a.link{font-size:.95rem;text-decoration:none;border-bottom:1px solid rgba(241,236,224,.4)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:56px 0 40px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6.4vw,5.4rem);line-height:1.02;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--foam)}
+.lede{margin-top:28px;max-width:34em;font-size:1.2rem;color:#d7dfd6}
+.cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem;background:var(--buoy);color:#fff;border:2px solid var(--buoy);transition:background .2s,transform .2s}
+.btn:hover{background:var(--buoy-dark);border-color:var(--buoy-dark)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--paper);border-color:rgba(241,236,224,.5)}
+.btn.ghost:hover{background:rgba(241,236,224,.1)}
+.free{margin-top:16px;color:#b9c8c4;font-size:.95rem}
+
+/* phone */
+.phone{justify-self:center;width:300px;background:var(--deep);border:1px solid #2c5560;border-radius:40px;padding:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.screen{background:var(--paper);color:var(--ink);border-radius:28px;padding:22px 20px 20px}
+.screen .top{display:flex;justify-content:space-between;color:var(--muted)}
+.screen h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:6px 0 2px}
+.state{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.state b{font-family:var(--serif);font-size:2.6rem;line-height:1;font-weight:400}
+.state span{color:var(--muted);font-size:.9rem}
+.mini{width:100%;height:auto;margin:10px 0 4px;display:block}
+.window{background:var(--ink);color:var(--paper);border-radius:16px;padding:14px 16px;margin-top:10px}
+.window .mono{color:var(--foam)}
+.window strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.15;margin-top:2px}
+.temp{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--paper-2)}
+.temp b{font-family:var(--serif);font-size:1.5rem;font-weight:400}
+.eg{text-align:center;margin-top:12px;color:var(--muted)}
+
+/* tide strip across hero */
+.strip{display:block;width:100%;height:auto;margin-top:8px}
+.strip text{font-family:var(--mono);font-size:12px;fill:#9fb8b6}
+
+/* SECTIONS */
+section{padding:112px 0}
+.eyebrow{color:var(--buoy-dark);margin-bottom:18px;display:block}
+h2.big{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.08;letter-spacing:-.015em;max-width:16em}
+.intro{max-width:36em;margin-top:22px;color:var(--muted);font-size:1.15rem}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:2px solid var(--ink)}
+.read{padding:28px 32px 8px 0}
+.read + .read{padding-left:32px;border-left:1px solid #b9b19c}
+.read .n{color:var(--buoy-dark)}
+.read h3{font-family:var(--serif);font-weight:600;font-size:1.55rem;margin:10px 0 10px;line-height:1.2}
+.read p{color:var(--muted);font-size:1.02rem}
+.read .big-num{font-family:var(--serif);font-size:3.4rem;line-height:1;margin:18px 0 6px;font-weight:400}
+
+.how{background:var(--paper-2)}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;margin-top:56px}
+.explain p{margin-bottom:18px;color:var(--ink-2)}
+.explain p:first-child{font-size:1.2rem;color:var(--ink)}
+.explain dl{margin-top:28px;border-top:1px solid #b9b19c}
+.explain dt,.explain dd{padding:14px 0;border-bottom:1px solid #b9b19c}
+.explain dl{display:grid;grid-template-columns:150px 1fr}
+.explain dt{color:var(--buoy-dark)}
+.explain dd{color:var(--ink-2);font-size:1rem}
+.diagram{background:var(--ink);color:var(--paper);border-radius:6px;padding:28px 28px 18px}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram text{font-family:var(--mono);font-size:12px;fill:#a9c2bf}
+.diagram figcaption{margin-top:12px;color:#a9c2bf}
+.note{margin-top:40px;padding:22px 26px;border-left:6px solid var(--buoy);background:var(--paper);max-width:46em}
+.note b{font-family:var(--serif);font-size:1.15rem}
+
+.end{background:var(--deep);color:var(--paper)}
+.end .eyebrow{color:#f08a5f}
+.end .intro{color:#b9c8c4}
+.beaches{list-style:none;padding:0;margin-top:48px;columns:4;column-gap:32px;font-family:var(--serif);font-size:1.15rem}
+.beaches li{padding:7px 0;border-bottom:1px solid #1f4a50;break-inside:avoid}
+.beaches-note{margin-top:18px;color:#8fa9a6}
+.final{margin-top:80px;padding-top:56px;border-top:1px solid #1f4a50;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.final h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.1;max-width:14em}
+footer{background:var(--deep);color:#8fa9a6;padding:0 0 40px;font-size:.9rem}
+footer .wrap{border-top:1px solid #1f4a50;padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:no-preference){
+  .now{animation:bob 4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(3px)}}
+}
+@media (max-width:900px){
+  body{font-size:17px}
+  .hero-grid{grid-template-columns:1fr;gap:40px;padding-top:32px}
+  .three{grid-template-columns:1fr}
+  .read,.read + .read{padding:24px 0;border-left:0}
+  .read + .read{border-top:1px solid #b9b19c}
+  .how-grid{grid-template-columns:1fr;gap:40px}
+  section{padding:72px 0}
+  .beaches{columns:2}
+  .explain dl{grid-template-columns:1fr}
+  .explain dt{border-bottom:0;padding-bottom:0}
+  .btn{width:100%;justify-content:center}
+  .final .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top"><i aria-hidden="true"></i>Slack Water</a>
+      <a class="link" href="#how">How it works</a>
+    </nav>
+    <div class="hero-grid" id="top">
+      <div>
+        <h1>Know when the sea <em>goes quiet.</em></h1>
+        <p class="lede">Slack Water shows the tide, the water temperature and the next calm window for 40 beaches on the Cornish coast. It is built for people who get in the sea all year round.</p>
+        <div class="cta">
+          <a class="btn" href="#get">Get the free app</a>
+          <a class="btn ghost" href="#read">See what it shows</a>
+        </div>
+        <p class="free">Free on iOS and Android.</p>
+      </div>
+
+      <div class="phone" role="img" aria-label="Example app screen: Gyllyngvase, tide rising, next slack water window, water temperature">
+        <div class="screen" aria-hidden="true">
+          <div class="top mono"><span>40 BEACHES</span><span>EXAMPLE</span></div>
+          <h2>Gyllyngvase</h2>
+          <div class="state"><b>Rising</b><span>towards high water</span></div>
+          <svg class="mini" viewBox="0 0 260 90"><path id="mini-path" fill="none" stroke="#0d2b33" stroke-width="2.5"/><rect id="mini-win" y="4" height="82" fill="#e8541e" opacity=".22"/><circle id="mini-now" r="6" fill="#e8541e" stroke="#f1ece0" stroke-width="2.5"/></svg>
+          <div class="window"><span class="mono">NEXT SLACK WINDOW</span><strong>13:05 to 13:50</strong></div>
+          <div class="temp"><span class="mono">WATER</span><b>11.4°C</b></div>
+          <p class="eg mono">Sample values for illustration</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" aria-hidden="true">
+    <svg class="strip" viewBox="0 0 1296 130" preserveAspectRatio="none" id="strip"></svg>
+  </div>
+</header>
+
+<main>
+<section id="read">
+  <div class="wrap">
+    <span class="eyebrow mono">WHAT YOU SEE</span>
+    <h2 class="big">Three readings, one glance, before you leave the car park.</h2>
+    <p class="intro">Open a beach and the answer is at the top of the screen. No charts to decode, no tide table to cross-reference with a buoy page.</p>
+    <div class="three">
+      <article class="read">
+        <span class="n mono">01 / TIDE</span>
+        <p class="big-num">Rising</p>
+        <h3>Tide state</h3>
+        <p>Whether the water is rising or falling at that beach, and when high and low water are due.</p>
+      </article>
+      <article class="read">
+        <span class="n mono">02 / WATER</span>
+        <p class="big-num">°C</p>
+        <h3>Water temperature</h3>
+        <p>The latest sea temperature from nearby buoy data, so you can decide on gloves, boots and how long to stay in.</p>
+      </article>
+      <article class="read">
+        <span class="n mono">03 / SLACK</span>
+        <p class="big-num">Next window</p>
+        <h3>The calm window</h3>
+        <p>The next stretch around the turn of the tide when the water moves least. The one the app is named after.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <span class="eyebrow mono">HOW IT WORKS</span>
+    <h2 class="big">Slack water is the pause between tides.</h2>
+    <div class="how-grid">
+      <div class="explain">
+        <p>Twice a day the tide stops pushing one way and starts pushing the other. Around that turn the water moves least, which is often the gentlest time to swim off a beach with a pull.</p>
+        <p>Slack Water works the window out from public tide tables and shows it next to live conditions, so you plan around the sea instead of around the car park.</p>
+        <dl>
+          <dt class="mono">TIDES</dt><dd>Public tide tables.</dd>
+          <dt class="mono">TEMPERATURE</dt><dd>Public buoy data.</dd>
+          <dt class="mono">COVERAGE</dt><dd>40 beaches on the Cornish coast.</dd>
+          <dt class="mono">PRICE</dt><dd>Free. iOS and Android.</dd>
+        </dl>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 520 260" role="img" aria-label="Illustration of a tide curve over one tidal cycle with the calm windows shaded around high and low water">
+          <rect x="95" y="10" width="70" height="210" fill="#e8541e" opacity=".25"/>
+          <rect x="355" y="10" width="70" height="210" fill="#e8541e" opacity=".25"/>
+          <path id="diag-path" fill="none" stroke="#cfe3dc" stroke-width="3"/>
+          <text x="130" y="244" text-anchor="middle">slack</text>
+          <text x="390" y="244" text-anchor="middle">slack</text>
+          <text x="130" y="30" text-anchor="middle" fill="#cfe3dc">high water</text>
+          <text x="390" y="212" text-anchor="middle" fill="#cfe3dc">low water</text>
+        </svg>
+        <figcaption class="mono">ILLUSTRATION: ONE TIDAL CYCLE</figcaption>
+      </figure>
+    </div>
+    <p class="note"><b>A guide, not a guarantee.</b> Slack Water is built on published tables and buoy readings. Wind, swell, rips and your own fitness still count. Check local conditions and swim with someone.</p>
+  </div>
+</section>
+
+<section class="end" id="get">
+  <div class="wrap">
+    <span class="eyebrow mono">40 BEACHES</span>
+    <h2 class="big">From the Tamar to Land's End and round to the north coast.</h2>
+    <p class="intro">Each beach has its own tide state, temperature and slack window. A selection of what is covered:</p>
+    <ul class="beaches">
+      <li>Gyllyngvase</li><li>Sennen Cove</li><li>Porthcurno</li><li>Perranporth</li>
+      <li>Porthmeor</li><li>Kynance Cove</li><li>Polzeath</li><li>Whitsand Bay</li>
+      <li>Fistral</li><li>Portheras Cove</li><li>Housel Bay</li><li>Summerleaze</li>
+    </ul>
+    <p class="beaches-note mono">12 OF 40 SHOWN</p>
+    <div class="final">
+      <h3>Check the sea before you check your towel.</h3>
+      <a class="btn" href="#get">Get Slack Water, free</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap"><span>Slack Water. Free for iOS and Android.</span><span>Tide and temperature data come from public sources.</span></div>
+</footer>
+
+<script>
+(function(){
+  function curve(x1,step,fn){var o=[];for(var x=0;x<=x1;x+=step){o.push((x?'L':'M')+x+' '+fn(x).toFixed(1));}return o.join('');}
+  var cos=Math.cos,PI=Math.PI;
+  var miniY=function(x){return 45-35*cos((x-170)/200*2*PI);};
+  document.getElementById('mini-path').setAttribute('d',curve(260,4,miniY));
+  var w=document.getElementById('mini-win');w.setAttribute('x',150);w.setAttribute('width',40);
+  var n=document.getElementById('mini-now');n.setAttribute('cx',100);n.setAttribute('cy',miniY(100).toFixed(1));
+  document.getElementById('diag-path').setAttribute('d',curve(520,4,function(x){return 120-70*cos((x-130)/520*2*PI);}));
+  var per=1296/2.1;
+  var sy=function(x){return 70-44*cos((x-380)/per*2*PI);};
+  document.getElementById('strip').innerHTML=
+    '<rect x="340" y="14" width="80" height="102" fill="#e8541e" opacity=".22"/>'+
+    '<rect x="'+(380+per/2-40)+'" y="14" width="80" height="102" fill="#e8541e" opacity=".22"/>'+
+    '<path d="'+curve(1296,6,sy)+'" fill="none" stroke="#cfe3dc" stroke-width="2" opacity=".8"/>';
+})();
+</script>
+</body>
+</html>

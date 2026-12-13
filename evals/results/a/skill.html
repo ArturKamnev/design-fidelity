@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Thermostat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Inter+Tight:wght@200;300&family=Inter:wght@500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:800px;height:800px;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 45%,#0d0e12 0%,#0a0b0e 70%);position:relative;font-family:Inter,sans-serif;color:#eee}
+.card{position:absolute;left:140px;top:80px;width:520px;height:640px;border-radius:48px;
+ background:radial-gradient(ellipse 60% 18% at 50% 0%,#272a32 0%,rgba(39,42,50,0) 100%),radial-gradient(ellipse 55% 30% at 50% 82%,rgba(80,38,22,.75) 0%,rgba(80,38,22,0) 100%),linear-gradient(180deg,#1a1c21 0%,#141519 40%,#111216 100%);
+ box-shadow:0 0 0 1px rgba(255,255,255,.07) inset,0 1px 0 rgba(255,255,255,.1) inset,0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4);overflow:hidden}
+.mono{font-family:'JetBrains Mono',monospace}
+.room{position:absolute;left:40px;top:37px;font-size:11px;letter-spacing:.12em;color:#80828a;font-weight:500}
+.name{position:absolute;left:40px;top:54px;font-size:15.5px;font-weight:500;color:#f1f1f1;letter-spacing:-.005em}
+.seg{position:absolute;left:312px;top:38px;width:168px;height:36px;border-radius:18px;background:#0b0c0f;box-shadow:0 0 0 1px rgba(255,255,255,.07),inset 0 2px 4px rgba(0,0,0,.6)}
+.seg span{position:absolute;top:0;height:36px;line-height:36px;font-size:11px;letter-spacing:.12em;color:#7b7d84;font-weight:500;text-align:center}
+.seg .on{left:61px;top:4px;width:53px;height:28px;line-height:28px;border-radius:14px;color:#2a1608;font-weight:600;background:linear-gradient(180deg,#ffa95e,#f78a3c);box-shadow:0 0 14px rgba(255,140,60,.5),0 1px 0 rgba(255,255,255,.35) inset}
+svg.dial{position:absolute;left:0;top:0;width:520px;height:640px;overflow:visible}
+.temp{position:absolute;left:0;width:520px;top:232px;padding-right:22px;text-align:center;font-family:'Inter Tight',sans-serif;font-weight:200;font-size:93px;line-height:94px;letter-spacing:-.06em;
+ background:linear-gradient(180deg,#f4f1ec,#cfcbc5);-webkit-background-clip:text;color:transparent}
+.deg{position:absolute;left:325px;top:238px;width:11px;height:11px;border:2px solid #ff9a4d;border-radius:50%}
+.sub{position:absolute;left:0;width:520px;top:326px;text-align:center;font-size:10.5px;letter-spacing:.16em;color:#8a8c92;font-weight:500}
+.tile{position:absolute;top:506px;width:148px;height:106px;border-radius:24px;box-shadow:0 0 0 1px rgba(255,255,255,.07) inset;
+ background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.tile .l{position:absolute;left:16px;top:24px;font-size:10px;letter-spacing:.14em;color:#8b8d93;font-weight:500}
+.tile .v{position:absolute;left:16px;top:46px;font-family:Barlow,sans-serif;font-weight:600;font-size:23px;line-height:28px;color:#f2f2f2}
+.tile .v small{font-size:14px;font-weight:500;color:#9a9ca2;margin-left:1px}
+.bar{position:absolute;left:16px;top:88px;width:116px;height:4px;border-radius:2px;background:#26272b}
+.bar i{display:block;width:74px;height:100%;border-radius:2px;background:linear-gradient(90deg,#5aaef0,#8cd0ff)}
+</style></head><body>
+<div class="card">
+ <div class="room mono">ROOM · 02</div><div class="name">Living room</div>
+ <div class="seg mono"><span style="left:0;width:61px">AUTO</span><span class="on">HEAT</span><span style="left:114px;width:54px">ECO</span></div>
+ <svg class="dial" viewBox="0 0 520 640">
+  <defs>
+   <linearGradient id="arc" gradientUnits="userSpaceOnUse" x1="110" y1="400" x2="330" y2="150"><stop offset="0" stop-color="#ff6a38"/><stop offset=".45" stop-color="#ff9140"/><stop offset="1" stop-color="#ffc47c"/></linearGradient>
+   <radialGradient id="glowg" cx="260" cy="288" r="190" gradientUnits="userSpaceOnUse"><stop offset=".72" stop-color="#ff6a28" stop-opacity="0"/><stop offset=".8" stop-color="#ff7a30" stop-opacity=".5"/><stop offset=".9" stop-color="#d4501e" stop-opacity=".25"/><stop offset="1" stop-color="#d4501e" stop-opacity="0"/></radialGradient>
+   <radialGradient id="knob" cx="50%" cy="22%" r="65%"><stop offset="0" stop-color="#2a2c32"/><stop offset=".5" stop-color="#1b1c20"/><stop offset="1" stop-color="#1a1b1f"/></radialGradient>
+   <radialGradient id="hl" cx="260" cy="212" r="50" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 212) scale(1 .55) translate(-260 -212)"><stop offset="0" stop-color="#55565d" stop-opacity=".9"/><stop offset="1" stop-color="#4a4b52" stop-opacity="0"/></radialGradient>
+   <filter id="b8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+   <filter id="b3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+   <filter id="b14" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <g id="g" transform="translate(260 288)"></g>
+ </svg>
+ <div class="temp">21.5</div><div class="deg"></div>
+ <div class="sub mono">HEATING TO 22°</div>
+ <div class="tile" style="left:28px"><div class="l mono">OUTSIDE</div><div class="v">−4<small>°C</small></div></div>
+ <div class="tile" style="left:186px"><div class="l mono">HUMIDITY</div><div class="v">41<small>%</small></div><div class="bar"><i></i></div></div>
+ <div class="tile" style="left:344px"><div class="l mono">TODAY</div><div class="v">3.2<small>kWh</small></div></div>
+</div>
+<script>
+const R=151,NS='http://www.w3.org/2000/svg',g=document.getElementById('g');
+const pt=(a,r)=>{const t=a*Math.PI/180;return [r*Math.sin(t),-r*Math.cos(t)]};
+const arc=(a0,a1,r)=>{const [x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r);return `M${x0} ${y0}A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1} ${y1}`};
+const A0=-135,A1=135,AV=51;
+let h='';
+h+=`<path d="${arc(-135,AV,R)}" stroke="#ff6a30" stroke-opacity=".28" stroke-width="26" stroke-linecap="round" fill="none" filter="url(#b14)"/>`;
+h+=`<path d="${arc(-135,AV,R)}" stroke="#ff8a3a" stroke-opacity=".3" stroke-width="12" stroke-linecap="round" fill="none" filter="url(#b8)"/>`;
+h+=`<path d="${arc(A0,A1,R)}" stroke="#25262a" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+h+=`<path d="${arc(-135,AV,R)}" stroke="url(#arc)" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+// knob
+h+=`<circle r="127" fill="#0b0c0f" />`;
+h+=`<circle r="131" fill="none" stroke="#06070a" stroke-width="1"/>`;
+h+=`<circle cx="0" cy="8" r="124" fill="#08090b" opacity=".0"/>`;
+h+=`<circle r="118" fill="url(#knob)"/><circle r="117.5" fill="none" stroke="rgba(255,255,255,.03)"/>`;
+h+=`<ellipse cx="0" cy="-76" rx="60" ry="32" fill="url(#hl)" transform="translate(0 0)"/>`;
+// ticks
+for(let i=0;i<=54;i++){const a=-135+i*5,[x0,y0]=pt(a,i%5==0?121:123),[x1,y1]=pt(a,126);const lit=a<=AV;
+ h+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${lit?(i%5==0?'#e8a060':'#6b4a33'):(i%5==0?'#4a4b50':'#303136')}" stroke-width="1.2"/>`}
+g.innerHTML=h;
+</script>
+</body></html>
